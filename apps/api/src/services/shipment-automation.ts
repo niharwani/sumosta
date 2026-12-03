@@ -14,6 +14,7 @@
 // ============================================================
 
 import { ShiprocketService, isShiprocketConfigured, type ShiprocketAdhocOrderInput } from './shiprocket';
+import { getOrCreateInvoiceNumber } from './invoice-numbering';
 
 interface Env {
   DB:                        D1Database;
@@ -81,6 +82,7 @@ interface OrderRow {
   created_at:               string;
   shiprocket_shipment_id:   number | null;
   awb_code:                 string | null;
+  invoice_number:           string | null;
 }
 
 interface ItemRow {
@@ -201,7 +203,7 @@ async function loadOrder(db: D1Database, orderId: string): Promise<OrderRow | nu
            shipping_address_line1, shipping_address_line2,
            shipping_city, shipping_state, shipping_pincode,
            subtotal, discount, shipping_amount, total, created_at,
-           shiprocket_shipment_id, awb_code
+           shiprocket_shipment_id, awb_code, invoice_number
     FROM orders
     WHERE id = ?
   `).bind(orderId).first<OrderRow>();
@@ -294,6 +296,19 @@ export async function automateShipmentForOrder(
 
     const sr = new ShiprocketService(env);
 
+    // Mint (or reuse) the GST invoice number so Shiprocket's dashboard
+    // shows the same reference the customer sees on their PDF invoice.
+    // Best-effort: if minting fails for any reason we still ship — the
+    // number gets stamped later when the invoice PDF is first requested.
+    let invoiceNumber: string | null = order.invoice_number;
+    if (!invoiceNumber) {
+      try {
+        invoiceNumber = await getOrCreateInvoiceNumber(env, orderId);
+      } catch (err) {
+        console.warn('[shipment-automation] invoice mint failed for', orderId, err);
+      }
+    }
+
     // 1) Create adhoc order
     const createInput: ShiprocketAdhocOrderInput = {
       order_id:        order.order_number,
@@ -324,6 +339,7 @@ export async function automateShipmentForOrder(
       weight:          pkg.weight,
       shipping_charges: order.shipping_amount,
       total_discount:   order.discount,
+      ...(invoiceNumber ? { invoice_number: invoiceNumber } : {}),
     };
 
     let shipmentId = order.shiprocket_shipment_id;

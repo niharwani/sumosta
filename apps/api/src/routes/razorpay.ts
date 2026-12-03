@@ -912,6 +912,18 @@ export async function finalizePaidOrder(
     }
   }
 
+  // Mint the GST invoice number synchronously BEFORE kicking off background
+  // work. Both the shipment automation (background) and the email code below
+  // (inline) need an invoice number; minting once here means the order row
+  // has `invoice_number` populated before either path looks, so neither
+  // bumps the counter. Without this, concurrent mints burn serials and the
+  // sequence develops gaps (breaks GST filing).
+  try {
+    await getOrCreateInvoiceNumber(env, orderId);
+  } catch (err) {
+    console.warn('[finalizePaidOrder] invoice pre-mint failed for', orderId, err);
+  }
+
   // Shiprocket automation in the background
   ctx.waitUntil(
     automateShipmentForOrder(env, orderId).catch((err) => {

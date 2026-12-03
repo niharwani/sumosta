@@ -23,6 +23,11 @@
 
 import type { Bindings } from '../index';
 
+// Only the D1 handle is touched. Kept narrow so callers with a subset of
+// Bindings (e.g. shipment-automation's local Env) can pass their env
+// straight through without an unsafe cast.
+type InvoiceEnv = Pick<Bindings, 'DB'>;
+
 // Indian fiscal year key for a given date. Rolls over on April 1.
 //   2026-04-01 → "2627"  (FY 2026-27 begins)
 //   2027-03-31 → "2627"  (FY 2026-27 ends)
@@ -52,7 +57,7 @@ function formatInvoiceNumber(year: string, serial: number): string {
  * function will retry (up to 3 times) to obtain a fresh number.
  */
 export async function getOrCreateInvoiceNumber(
-  env: Bindings,
+  env: InvoiceEnv,
   orderId: string,
 ): Promise<string> {
   const existing = await env.DB.prepare(
@@ -103,7 +108,16 @@ export async function getOrCreateInvoiceNumber(
       }
 
       // Someone else won the race and stamped an invoice_number on this
-      // order (e.g. concurrent invoice download). Return theirs.
+      // order (e.g. concurrent invoice download). Our bumped serial is
+      // now orphaned — try to hand it back to the pool by decrementing
+      // the counter, but only if nobody has bumped past us. This keeps
+      // the FY sequence gap-free for GST filing. If a third concurrent
+      // mint already bumped past us, we can't safely revert (would
+      // collide with their number) — accept the gap in that rare case.
+      await env.DB.prepare(
+        'UPDATE invoice_counters SET last_number = last_number - 1 WHERE fiscal_year = ? AND last_number = ?',
+      ).bind(year, row.last_number).run();
+
       const now = await env.DB.prepare(
         'SELECT invoice_number FROM orders WHERE id = ?',
       ).bind(orderId).first<{ invoice_number: string | null }>();

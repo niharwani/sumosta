@@ -11,6 +11,12 @@
 # Legacy product-slug redirects (preserve SEO from old URLs)
 /product/organic-certified-wild-forest-honey  /product/organic-wild-forest-honey  301
 
+# 5-Elements lives at /gifting/fivepack-elements — redirect stale PDP slugs.
+/product/5-elements-collection/       /gifting/fivepack-elements/   301
+/product/5-elements-collection        /gifting/fivepack-elements/   301
+/product/the-5-elements-collection/   /gifting/fivepack-elements/   301
+/product/the-5-elements-collection    /gifting/fivepack-elements/   301
+
 # Detail-page rewrites — serve the pre-built _placeholder HTML for any
 # real dynamic id/token; the client reads the actual value from the URL path.
 /order-confirmation/*                /order-confirmation/_placeholder/     200

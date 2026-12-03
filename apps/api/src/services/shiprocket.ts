@@ -67,6 +67,7 @@ export interface ShiprocketAdhocOrderInput {
   weight:              number;   // kg
   shipping_charges?:   number;
   total_discount?:     number;
+  invoice_number?:     string;   // our GST-compliant serial, surfaces in Shiprocket dashboard
 }
 
 export interface ShiprocketAdhocOrderResponse {

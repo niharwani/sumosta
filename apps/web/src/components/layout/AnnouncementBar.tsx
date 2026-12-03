@@ -1,15 +1,15 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Leaf, ShieldCheck, Thermometer, BadgeCheck, Truck, Tag } from 'lucide-react';
+import { Truck, Tag, Sparkles, Heart, Leaf, BadgeCheck } from 'lucide-react';
 
 const ITEMS: { icon: React.ReactNode; label: string }[] = [
-  { icon: <Leaf size={13} strokeWidth={2.2} />, label: '100% RAW & UN-PROCESSED' },
-  { icon: <ShieldCheck size={13} strokeWidth={2.2} />, label: '100% PURE, NO ADDITIVES' },
-  { icon: <Thermometer size={13} strokeWidth={2.2} />, label: 'UN-HEATED, MINIMALLY FILTERED' },
-  { icon: <BadgeCheck size={13} strokeWidth={2.2} />, label: 'NABL LAB TESTED & NPOP CERTIFIED' },
-  { icon: <Truck size={13} strokeWidth={2.2} />, label: 'FREE DELIVERY ABOVE ₹499' },
-  { icon: <Tag size={13} strokeWidth={2.2} />, label: '10% OFF ON YOUR FIRST ORDER' },
+  { icon: <Truck size={13} strokeWidth={2.2} />,     label: 'FREE DELIVERY ABOVE ₹499' },
+  { icon: <Tag size={13} strokeWidth={2.2} />,       label: '10% OFF ON YOUR FIRST ORDER' },
+  { icon: <Sparkles size={13} strokeWidth={2.2} />,  label: 'MINDFULLY SOURCED, THOUGHTFULLY CRAFTED' },
+  { icon: <Heart size={13} strokeWidth={2.2} />,     label: 'GOODNESS IN EVERY BITE & BREW' },
+  { icon: <Leaf size={13} strokeWidth={2.2} />,      label: 'NO UNNECESSARY ADDITIVES' },
+  { icon: <BadgeCheck size={13} strokeWidth={2.2} />,label: 'NABL LAB TESTED' },
 ];
 
 const repeated = [...ITEMS, ...ITEMS, ...ITEMS];

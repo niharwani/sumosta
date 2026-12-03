@@ -112,15 +112,15 @@ export default function Footer() {
         <div className="mb-12 pb-10 border-b border-earth/20 grid gap-6 md:grid-cols-[1.2fr,1fr] md:items-end">
           <div>
             <p className="font-satoshi text-honey-300 uppercase tracking-[0.15em] text-[11px] font-bold mb-2">
-              Join the Colony
+              Join the SUMOSTA Club
             </p>
             <h2 className="font-clash font-extrabold text-cream text-2xl md:text-3xl leading-tight mb-1">
-              {eligible ? 'First harvest. First offer.' : 'Straight from the hive.'}
+              Good things. First dibs.
             </h2>
             <p className="font-satoshi text-earth-light text-sm max-w-md">
               {eligible
-                ? 'Subscribe for new-batch alerts, honey rituals, and 10% off your first order.'
-                : 'Subscribe for new-batch alerts, seasonal recipes, and quiet news from the hive.'}
+                ? 'Be the first to discover what’s brewing, what’s new, and what’s worth indulging in. Get early access to launches, little surprises, and 10% off your first order.'
+                : 'Be the first to discover what’s brewing, what’s new, and what’s worth indulging in. Early access to launches, little surprises, and quiet news from the SUMOSTA kitchen.'}
             </p>
           </div>
           <FooterNewsletter />
@@ -137,7 +137,7 @@ export default function Footer() {
               Indulgence that cares
             </p>
             <p className="text-earth-light text-xs leading-[1.7] mb-6">
-              Raw, unprocessed honey sourced from India&apos;s wildest apiaries.
+              Nature&apos;s goodness, thoughtfully brought to your everyday indulgence.
             </p>
 
             {/* Social icons */}

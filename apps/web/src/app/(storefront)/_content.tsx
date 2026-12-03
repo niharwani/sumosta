@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Leaf, ShieldCheck, Thermometer, BadgeCheck, Globe } from 'lucide-react';
 import { STATIC_PRODUCTS, BRAND_CONTENT } from '@/lib/content';
 import { useProductImages, resolveProductImage } from '@/hooks/useProductImages';
 import { useUIStore, type HeroTone } from '@/stores/ui-store';
@@ -10,14 +9,6 @@ import { useUIStore, type HeroTone } from '@/stores/ui-store';
 const PRODUCTS = STATIC_PRODUCTS.filter(
   (p) => p.isActive && !p.comingSoon && p.slug !== '5-elements-collection',
 );
-
-const QUALITY_CLAIMS: { icon: React.ReactNode; text: string }[] = [
-  { icon: <Leaf size={14} strokeWidth={2.2} />, text: '100% Raw & Un-processed' },
-  { icon: <ShieldCheck size={14} strokeWidth={2.2} />, text: '100% Pure, No Additives' },
-  { icon: <Thermometer size={14} strokeWidth={2.2} />, text: 'Un-heated, Minimally Filtered' },
-  { icon: <BadgeCheck size={14} strokeWidth={2.2} />, text: 'NABL Lab Tested & NPOP APEDA Organic Certified' },
-  { icon: <Globe size={14} strokeWidth={2.2} />, text: 'Ethically Sourced from Pristine Indian Reserves' },
-];
 
 // Copy is baked INTO the hero images (4800x2000, aspect 2.4:1). Rendered with
 // object-fit: cover — small ~5% top/bottom crop on typical desktop viewports,
@@ -51,7 +42,7 @@ const HERO_SLIDES: {
     imageAlt: 'The 5 Elements Collection — five rare wild forest honeys',
     bg: '#241813',
     tone: 'dark',
-    cta: { href: '/product/5-elements-collection', label: 'Shop the Collection', align: 'left' },
+    cta: { href: '/gifting/fivepack-elements', label: 'Shop the Collection', align: 'left' },
   },
   {
     id: 3,
@@ -325,24 +316,10 @@ export default function HomeContent() {
       <section style={{ background: '#FFF9F0', padding: 'clamp(28px,5vw,36px) 20px', borderTop: '1px solid #F0E6D3', borderBottom: '1px solid #F0E6D3' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto', textAlign: 'center' }}>
           <p style={{ fontFamily: 'var(--font-manrope), sans-serif', fontWeight: 500, fontSize: 'clamp(0.9375rem,1.8vw,1.25rem)', color: '#5C4A32', lineHeight: 1.65, margin: 0 }}>
-            At SUMOSTA, we believe sweetness should do more than delight. That&apos;s why we&apos;re introducing raw, unprocessed honeys from India&apos;s pristine forests — not as something you reach for only when you&apos;re unwell, but as a <strong style={{ color: '#2C2417', fontWeight: 700 }}>delicious daily indulgence that cares.</strong>
+            At SUMOSTA, we believe indulgence and well-being can go hand in hand. That&apos;s why we bring together nature-inspired goodness, joy and balance to enrich your everyday. Because we believe indulgence should do more than delight — <strong style={{ color: '#2C2417', fontWeight: 700 }}>it should care.</strong>
           </p>
         </div>
       </section>
-
-      {/* ===== QUALITY CLAIMS MARQUEE ===== */}
-      <div style={{ background: '#D4891A', padding: '13px 0', overflow: 'hidden', borderBottom: '1px solid #A66A10' }}>
-        <div className="animate-sum-marquee" style={{ display: 'flex', whiteSpace: 'nowrap', width: 'max-content' }}>
-          {[0, 1].map((r) =>
-            QUALITY_CLAIMS.map((claim, i) => (
-              <span key={`${r}-${i}`} style={{ fontFamily: 'var(--font-satoshi), ui-sans-serif, system-ui, sans-serif', fontWeight: 600, color: '#FFFDF8', fontSize: '12px', letterSpacing: '0.1em', textTransform: 'uppercase', padding: '0 24px', display: 'inline-flex', alignItems: 'center', gap: '7px' }}>
-                {claim.icon}
-                {claim.text}
-              </span>
-            ))
-          )}
-        </div>
-      </div>
 
       {/* ===== PRODUCT SHOWCASE ===== */}
       <section style={{ padding: 'clamp(44px,7vw,60px) 0', background: '#FFFDF8', overflow: 'hidden' }}>
@@ -448,41 +425,15 @@ export default function HomeContent() {
         </div>
       </section>
 
-      {/* ===== BEEKEEPERS DARK SECTION ===== */}
-      <section style={{ background: '#2C2417', padding: 0 }}>
-        <div className="sum-founders-grid" style={{ maxWidth: '1400px', margin: '0 auto', display: 'grid', gridTemplateColumns: '1fr' }}>
-          {/* Text */}
-          <div style={{ padding: 'clamp(48px,9vw,80px) clamp(20px,5vw,32px)', display: 'flex', flexDirection: 'column', justifyContent: 'center', order: 2 }}>
-            <p style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.15em', color: '#F5A623', fontWeight: 700, margin: '0 0 18px' }}>The Beekeepers</p>
-            <p style={{ fontFamily: 'var(--font-instrument), serif', fontStyle: 'italic', fontSize: 'clamp(1.25rem,2.6vw,2.2rem)', color: '#FFF0D6', lineHeight: 1.35, margin: '0 0 24px' }}>
-              &ldquo;We don&apos;t manage bees. We visit them, and take only what the forest can spare.&rdquo;
-            </p>
-            <p style={{ fontSize: 'clamp(14px,1.5vw,15px)', lineHeight: 1.7, color: '#C4B39A', margin: '0 0 8px', maxWidth: '440px' }}>
-              Our network of 40+ traditional beekeeping families ventures deep into India&apos;s most remote and pristine forest reserves to harvest from colonies that have never known a commercial hive box.
-            </p>
-            <p style={{ fontSize: '13px', letterSpacing: '0.04em', color: '#8B7355', margin: '20px 0 0' }}>— Third-generation apiary partners</p>
-          </div>
-          {/* Image */}
-          <div style={{ position: 'relative', minHeight: '340px', overflow: 'hidden', order: 1 }}>
-            <Image
-              src="/images/home/beekeepers-hive.jpg"
-              fill
-              alt="Wild honeybee hive hanging from a tree branch"
-              sizes="(min-width:1024px) 50vw, 100vw"
-              style={{ objectFit: 'cover' }}
-            />
-          </div>
-        </div>
-      </section>
-
       {/* ===== NEWSLETTER ===== */}
       <section style={{ padding: 'clamp(48px,8vw,72px) 24px', background: '#FFF9F0', textAlign: 'center', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', inset: 0, backgroundImage: honeycombSvg, backgroundSize: '56px 100px', opacity: 0.04 }} />
-        <div style={{ maxWidth: '560px', margin: '0 auto', position: 'relative' }}>
-          <h2 data-reveal style={{ fontFamily: 'var(--font-bricolage), sans-serif', fontWeight: 800, fontSize: 'clamp(1.75rem,4vw,3.2rem)', color: '#2C2417', margin: '0 0 14px', lineHeight: 1.15 }}>Join the Colony</h2>
-          <p style={{ fontSize: 'clamp(14px,1.6vw,16px)', lineHeight: 1.55, color: '#8B7355', margin: '0 0 24px' }}>Get first access to new harvests, exclusive recipes, and 10% off your first order.</p>
+        <div style={{ maxWidth: '620px', margin: '0 auto', position: 'relative' }}>
+          <p style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.2em', color: '#D4891A', fontWeight: 700, margin: '0 0 10px' }}>Join the SUMOSTA Club</p>
+          <h2 data-reveal style={{ fontFamily: 'var(--font-bricolage), sans-serif', fontWeight: 800, fontSize: 'clamp(1.75rem,4vw,3.2rem)', color: '#2C2417', margin: '0 0 14px', lineHeight: 1.15 }}>Good things. First dibs.</h2>
+          <p style={{ fontSize: 'clamp(14px,1.6vw,16px)', lineHeight: 1.55, color: '#8B7355', margin: '0 0 24px' }}>Be the first to discover what&apos;s brewing, what&apos;s new, and what&apos;s worth indulging in. Get early access to launches, little surprises, and 10% off your first order.</p>
           {newsletterSuccess ? (
-            <p style={{ fontSize: '16px', fontWeight: 600, color: '#7C9A6E', margin: 0 }}>Welcome to the colony! Check your inbox.</p>
+            <p style={{ fontSize: '16px', fontWeight: 600, color: '#7C9A6E', margin: 0 }}>You&apos;re in. Watch your inbox for your first dibs.</p>
           ) : (
             <form onSubmit={handleNewsletter} style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
               <input

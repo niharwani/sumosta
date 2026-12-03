@@ -683,7 +683,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Hibiscus Flower Tea | 100% Natural Roselle Petals | SUMOSTA',
     metaDescription: 'Buy SUMOSTA Hibiscus Flower Tea — 100% dried Roselle Hibiscus petals. Caffeine-free, antioxidant-rich, naturally tart. No preservatives, no added colors.',
     images: [
-      { id: 'img_hib_1', url: '/images/products/hibiscus-tea-hero.png', altText: 'SUMOSTA Hibiscus Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_hib_1', url: '/images/products/hibiscus-tea-hero.jpg', altText: 'SUMOSTA Hibiscus Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',
@@ -729,7 +729,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Chamomile Flower Tea | Whole Dried Flowers | SUMOSTA',
     metaDescription: 'Buy SUMOSTA Chamomile Flower Tea — 100% whole dried chamomile flowers. Naturally calming, caffeine-free, no added flavors or colors.',
     images: [
-      { id: 'img_cha_1', url: '/images/products/chamomile-tea-hero.png', altText: 'SUMOSTA Chamomile Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_cha_1', url: '/images/products/chamomile-tea-hero.jpg', altText: 'SUMOSTA Chamomile Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',
@@ -775,7 +775,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Blue Pea Flower Tea | Butterfly Pea | SUMOSTA',
     metaDescription: 'Buy SUMOSTA Blue Pea Flower Tea — 100% whole dried Butterfly Blue Pea flowers. Naturally caffeine-free, antioxidant-rich, colour-changing herbal brew.',
     images: [
-      { id: 'img_bpf_1', url: '/images/products/bluepea-tea-hero.png', altText: 'SUMOSTA Blue Pea Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_bpf_1', url: '/images/products/bluepea-tea-hero.jpg', altText: 'SUMOSTA Blue Pea Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',
@@ -817,7 +817,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Edamame Beans — Cheese | SUMOSTA Super Snacks',
     metaDescription: 'High-protein, fibre-rich roasted Edamame beans in a mellow cheesy coating. Launching soon on SUMOSTA.',
     images: [
-      { id: 'img_edm_ch_1', url: '/images/products/edamame-cheese-hero.png', altText: 'SUMOSTA Edamame Beans — Cheese 100g pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_edm_ch_1', url: '/images/products/edamame-cheese-hero.jpg', altText: 'SUMOSTA Edamame Beans — Cheese 100g pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',
@@ -855,7 +855,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Edamame Beans — Salt & Pepper | SUMOSTA Super Snacks',
     metaDescription: 'High-protein, fibre-rich roasted Edamame beans with sea salt and cracked pepper. Launching soon on SUMOSTA.',
     images: [
-      { id: 'img_edm_sp_1', url: '/images/products/edamame-saltpepper-hero.png', altText: 'SUMOSTA Edamame Beans — Salt & Pepper 100g pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_edm_sp_1', url: '/images/products/edamame-saltpepper-hero.jpg', altText: 'SUMOSTA Edamame Beans — Salt & Pepper 100g pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',
@@ -893,7 +893,7 @@ export const STATIC_PRODUCTS: (Product & {
     metaTitle: 'Edamame Beans — Masala Magic | SUMOSTA Super Snacks',
     metaDescription: 'High-protein, fibre-rich roasted Edamame beans tossed in a bold Indian masala. Launching soon on SUMOSTA.',
     images: [
-      { id: 'img_edm_mm_1', url: '/images/products/edamame-masalamagic-hero.png', altText: 'SUMOSTA Edamame Beans — Masala Magic 100g pouch', sortOrder: 1, isPrimary: true }
+      { id: 'img_edm_mm_1', url: '/images/products/edamame-masalamagic-hero.jpg', altText: 'SUMOSTA Edamame Beans — Masala Magic 100g pouch', sortOrder: 1, isPrimary: true }
     ],
     variants: [],
     createdAt: '2026-11-01T00:00:00Z',

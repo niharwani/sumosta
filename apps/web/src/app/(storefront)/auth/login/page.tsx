@@ -18,6 +18,12 @@ import { GoogleButton } from '@/components/auth/GoogleButton';
 import { PhoneOtpForm } from '@/components/auth/PhoneOtpForm';
 import { isFirebaseConfigured } from '@/lib/firebase';
 
+// Phone-OTP login is temporarily disabled while Firebase project is being
+// upgraded to Blaze (pay-as-you-go) billing — Spark plan rejects every
+// sendVerificationCode call with auth/billing-not-enabled.
+// Flip this back to `true` once billing is enabled and smoke-tested.
+const PHONE_OTP_ENABLED = false;
+
 // -----------------------------------------------------------------------------
 // Query-param banner (?error=google_failed etc.)
 // -----------------------------------------------------------------------------
@@ -43,7 +49,7 @@ function LoginForm() {
   const [formError, setFormError] = useState<string>('');
   const [retryAfter, setRetryAfter] = useState<number>(0);
   const [method, setMethod] = useState<'email' | 'phone'>('email');
-  const phoneEnabled = isFirebaseConfigured();
+  const phoneEnabled = PHONE_OTP_ENABLED && isFirebaseConfigured();
 
   const {
     register,

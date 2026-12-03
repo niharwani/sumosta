@@ -17,6 +17,12 @@ import { MAX_COUPONS_DEFAULT, MAX_COUPONS_WITH_FIRST_ORDER, PREPAID_COUPON_CODE 
 import { COD_HANDLING_FEE, type Coupon } from 'shared';
 import { CheckoutPhoneGate } from '@/components/checkout/CheckoutPhoneGate';
 
+// Phone-OTP gate is temporarily disabled while Firebase project is being
+// upgraded to Blaze (pay-as-you-go) billing — Spark plan rejects every
+// sendVerificationCode call with auth/billing-not-enabled.
+// Flip this back to `true` to restore the OTP gate at the top of checkout.
+const PHONE_OTP_ENABLED = false;
+
 // Razorpay Checkout is loaded via a <Script> tag; declare its global for TS.
 declare global {
   interface Window {
@@ -89,7 +95,7 @@ export default function CheckoutPage() {
   // 'form'    → gate resolved (verified OR skipped OR user already signed in)
   // Verified customers see their address auto-filled; skippers see empty
   // fields; signed-in users skip the gate entirely.
-  const [gateStage, setGateStage] = useState<'gate' | 'form'>('gate');
+  const [gateStage, setGateStage] = useState<'gate' | 'form'>(PHONE_OTP_ENABLED ? 'gate' : 'form');
   const [phoneVerified, setPhoneVerified] = useState(false);
 
   // Shiprocket serviceability for the entered pincode. `null` = not-yet-checked;

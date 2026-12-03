@@ -2,11 +2,11 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingCart, Search, User } from 'lucide-react';
+import { ShoppingCart, Search, User, ChevronDown } from 'lucide-react';
 import { useCartStore } from '@/stores/cart-store';
 import { useAuthStore } from '@/stores/auth-store';
 import { useUIStore } from '@/stores/ui-store';
-import { NAV_LINKS } from '@/lib/constants';
+import { NAV_LINKS, SHOP_SUBNAV } from '@/lib/constants';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -89,24 +89,89 @@ export default function Navbar() {
             const active =
               pathname === link.href ||
               (link.href !== '/' && pathname.startsWith(link.href));
+            const linkClasses =
+              'font-satoshi text-[14px] whitespace-nowrap transition-colors duration-200 ' +
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey-400 rounded-sm px-1 py-0.5 ' +
+              (active ? `${navLinkActive} font-semibold` : `${navLinkIdle} font-medium`);
+
+            // Shop → category-led dropdown. Hovering the wrapper reveals the
+            // panel; clicking "Shop" itself still routes to /shop (All).
+            if (link.label === 'Shop') {
+              return (
+                <div key={link.href} className="sum-shop-trigger relative">
+                  <Link
+                    href={link.href}
+                    aria-current={active ? 'page' : undefined}
+                    aria-haspopup="menu"
+                    className={linkClasses + ' inline-flex items-center gap-1'}
+                  >
+                    {link.label}
+                    <ChevronDown size={14} strokeWidth={2} aria-hidden className="sum-shop-caret opacity-70 transition-transform duration-200" />
+                  </Link>
+
+                  {/* Dropdown panel — purely CSS hover reveal (see styles below) */}
+                  <div
+                    role="menu"
+                    aria-label="Shop categories"
+                    className="sum-shop-panel absolute left-1/2 top-full -translate-x-1/2 mt-2 min-w-[220px] bg-cream border border-sand rounded-xl shadow-lg py-2 opacity-0 pointer-events-none translate-y-1 transition-all duration-200 z-50"
+                  >
+                    {SHOP_SUBNAV.map((sub) => {
+                      const subActive = pathname === sub.href;
+                      return (
+                        <Link
+                          key={sub.href}
+                          href={sub.href}
+                          role="menuitem"
+                          aria-current={subActive ? 'page' : undefined}
+                          className={
+                            'block px-4 py-2 font-satoshi text-[14px] no-underline transition-colors ' +
+                            (subActive
+                              ? 'text-honey-600 font-semibold bg-honey-100/60'
+                              : 'text-bark hover:text-honey-600 hover:bg-honey-100/40')
+                          }
+                        >
+                          {sub.label}
+                        </Link>
+                      );
+                    })}
+                    <div className="border-t border-sand my-1" />
+                    <Link
+                      href="/shop"
+                      role="menuitem"
+                      className="block px-4 py-2 font-satoshi text-[13px] text-earth hover:text-honey-600 hover:bg-honey-100/40 no-underline transition-colors"
+                    >
+                      View all products →
+                    </Link>
+                  </div>
+                </div>
+              );
+            }
+
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={active ? 'page' : undefined}
-                className={
-                  'font-satoshi text-[14px] whitespace-nowrap transition-colors duration-200 ' +
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-honey-400 rounded-sm px-1 py-0.5 ' +
-                  (active
-                    ? `${navLinkActive} font-semibold`
-                    : `${navLinkIdle} font-medium`)
-                }
+                className={linkClasses}
               >
                 {link.label}
               </Link>
             );
           })}
         </nav>
+
+        <style>{`
+          .sum-shop-trigger:hover > .sum-shop-panel,
+          .sum-shop-trigger:focus-within > .sum-shop-panel {
+            opacity: 1;
+            pointer-events: auto;
+            transform: translate(-50%, 0);
+          }
+          .sum-shop-trigger:hover .sum-shop-caret,
+          .sum-shop-trigger:focus-within .sum-shop-caret {
+            transform: rotate(180deg);
+          }
+        `}</style>
 
         {/* Right: search + account + cart + hamburger */}
         <div className="flex items-center gap-1 shrink-0">

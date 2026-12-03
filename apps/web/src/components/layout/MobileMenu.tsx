@@ -1,13 +1,13 @@
 'use client';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { ShoppingCart, X, User } from 'lucide-react';
+import { ShoppingCart, X, User, ChevronDown } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { useUIStore } from '@/stores/ui-store';
 import { useCartStore } from '@/stores/cart-store';
 import { useAuthStore } from '@/stores/auth-store';
-import { NAV_LINKS } from '@/lib/constants';
+import { NAV_LINKS, SHOP_SUBNAV } from '@/lib/constants';
 import { HONEY_EASE_OUT } from '@/lib/animations';
 
 const FOCUSABLE_SELECTORS = [
@@ -25,6 +25,9 @@ export default function MobileMenu() {
   const asideRef = useRef<HTMLElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
   const shouldReduceMotion = useReducedMotion();
+  // Shop accordion state — open by default when the user is already on a shop
+  // page so the current category stays visible when they open the menu.
+  const [shopOpen, setShopOpen] = useState(pathname.startsWith('/shop'));
 
   const handleCartClick = () => {
     closeMobileMenu();
@@ -141,6 +144,76 @@ export default function MobileMenu() {
                 const active =
                   pathname === link.href ||
                   (link.href !== '/' && pathname.startsWith(link.href));
+
+                // Shop → tappable accordion that expands to show the three
+                // category links. The row itself is a button (not a link) so
+                // the first tap reveals the sub-items; a "View all →" at the
+                // end routes to the shop landing.
+                if (link.label === 'Shop') {
+                  return (
+                    <div key={link.href}>
+                      <button
+                        type="button"
+                        onClick={() => setShopOpen((o) => !o)}
+                        aria-expanded={shopOpen}
+                        aria-controls="mobile-shop-sub"
+                        className={
+                          'flex items-center justify-between w-full px-6 py-[15px] border-b border-sand text-left font-clash text-[21px] transition-colors focus-visible:outline-none focus-visible:bg-honey-500/10 ' +
+                          (active
+                            ? 'font-bold text-charcoal bg-honey-500/5'
+                            : 'font-medium text-bark hover:text-charcoal hover:bg-honey-500/5')
+                        }
+                      >
+                        {link.label}
+                        <ChevronDown
+                          size={20}
+                          strokeWidth={2}
+                          aria-hidden
+                          className={
+                            'transition-transform duration-200 ' +
+                            (shopOpen ? 'rotate-180 text-honey-500' : 'opacity-50 text-bark')
+                          }
+                        />
+                      </button>
+                      {shopOpen && (
+                        <div
+                          id="mobile-shop-sub"
+                          className="bg-honey-50/40 border-b border-sand"
+                        >
+                          {SHOP_SUBNAV.map((sub) => {
+                            const subActive = pathname === sub.href;
+                            return (
+                              <Link
+                                key={sub.href}
+                                href={sub.href}
+                                onClick={closeMobileMenu}
+                                aria-current={subActive ? 'page' : undefined}
+                                className={
+                                  'flex items-center justify-between pl-9 pr-6 py-[12px] no-underline font-satoshi text-[16px] transition-colors ' +
+                                  (subActive
+                                    ? 'font-semibold text-honey-600'
+                                    : 'font-medium text-bark hover:text-honey-600')
+                                }
+                              >
+                                {sub.label}
+                                <span aria-hidden className="text-[14px] opacity-40">→</span>
+                              </Link>
+                            );
+                          })}
+                          <Link
+                            href="/shop"
+                            onClick={closeMobileMenu}
+                            className="flex items-center justify-between pl-9 pr-6 py-[12px] no-underline font-satoshi text-[14px] text-earth hover:text-honey-600 transition-colors border-t border-sand/70"
+                          >
+                            View all products
+                            <span aria-hidden className="text-[14px] opacity-40">→</span>
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={link.href}

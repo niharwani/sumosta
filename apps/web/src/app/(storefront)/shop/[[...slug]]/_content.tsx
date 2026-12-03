@@ -15,21 +15,26 @@ import { HONEY_EASE_OUT } from '@/lib/animations';
 import HoneycombLoader from '@/components/shared/HoneycombLoader';
 
 // The 5 Elements Collection is represented as a Combo — hide the standalone product card.
+// Coming-soon SKUs (e.g. Edamame) ARE shown in the grid with a "Launching Soon" overlay,
+// so they're included here even though `comingSoon: true`.
 const ACTIVE_PRODUCTS = STATIC_PRODUCTS.filter(
-  (p) => p.isActive && !p.comingSoon && p.slug !== '5-elements-collection',
+  (p) => p.isActive && p.slug !== '5-elements-collection',
 );
 
-// Categories aligned with CATEGORIES in lib/constants.ts (raw-honey, gift-boxes)
-// and with STATIC_PRODUCTS.categoryId (cat_raw_honey, cat_gift_boxes).
+// Categories aligned with NAV_CATEGORIES in lib/constants.ts and with STATIC_PRODUCTS.categoryId.
 const CATEGORIES = [
   { label: 'All',                   categoryId: null },
   { label: 'Raw Honey',             categoryId: 'cat_raw_honey' },
+  { label: 'Botanical Teas',        categoryId: 'cat_botanical_teas' },
+  { label: 'Super Snacks',          categoryId: 'cat_super_snacks' },
   { label: 'Combos',                categoryId: 'cat_gift_boxes' },
 ] as const;
 
 const SLUG_TO_CATEGORY_ID: Record<string, string> = {
-  'raw-honey': 'cat_raw_honey',
-  'gift-boxes': 'cat_gift_boxes',
+  'raw-honey':       'cat_raw_honey',
+  'botanical-teas':  'cat_botanical_teas',
+  'super-snacks':    'cat_super_snacks',
+  'gift-boxes':      'cat_gift_boxes',
 };
 
 export default function ShopContent() {
@@ -87,7 +92,7 @@ export default function ShopContent() {
   // would re-appear here as a plain product card and link to a PDP that
   // was never statically generated, triggering the error boundary.
   const HIDDEN_STATIC_IDS = new Set(
-    STATIC_PRODUCTS.filter((p) => !p.isActive || p.comingSoon || p.slug === '5-elements-collection').map((p) => p.id),
+    STATIC_PRODUCTS.filter((p) => !p.isActive || p.slug === '5-elements-collection').map((p) => p.id),
   );
   const d1OnlyProducts = (() => {
     const staticIds = new Set(ACTIVE_PRODUCTS.map((p) => p.id));
@@ -279,7 +284,24 @@ export default function ShopContent() {
                   : p.compareAtPrice;
                 const src = resolveProductImage(dbImages, p.id, p.images?.[0]?.url);
                 const effectiveStock = resolveProductStock(dbImages, p.id, p.stock);
-                const isOOS = effectiveStock === 0;
+                const isComingSoon = Boolean((p as any).comingSoon);
+                const isOOS = !isComingSoon && effectiveStock === 0;
+                // Coming-soon SKUs don't have a public PDP yet — render a
+                // non-navigating wrapper so the card is informational only.
+                const CardWrapper: any = isComingSoon ? 'div' : Link;
+                const cardWrapperProps = isComingSoon
+                  ? {
+                      onMouseEnter: () => setHoveredId(p.id),
+                      onMouseLeave: () => setHoveredId(null),
+                      className: 'block group cursor-default',
+                      'aria-label': `${p.name} — launching soon`,
+                    }
+                  : {
+                      href: `/product/${p.slug}`,
+                      onMouseEnter: () => setHoveredId(p.id),
+                      onMouseLeave: () => setHoveredId(null),
+                      className: 'block group',
+                    };
                 return (
                   <motion.div
                     key={p.id}
@@ -291,18 +313,18 @@ export default function ShopContent() {
                       ease: HONEY_EASE_OUT,
                     }}
                   >
-                    <Link
-                      href={`/product/${p.slug}`}
-                      onMouseEnter={() => setHoveredId(p.id)}
-                      onMouseLeave={() => setHoveredId(null)}
-                      className="block group"
-                    >
+                    <CardWrapper {...cardWrapperProps}>
                       <div
                         className={`relative aspect-[3/4] rounded-xl overflow-hidden bg-cream-warm border border-sand mb-3 transition-all duration-500 ease-out ${
-                          hovered ? 'shadow-honey scale-[1.02]' : ''
+                          hovered && !isComingSoon ? 'shadow-honey scale-[1.02]' : ''
                         }`}
                       >
-                        {p.compareAtPrice && !isOOS && (
+                        {isComingSoon && (
+                          <span className="absolute top-2.5 right-2.5 z-10 bg-honey-500 text-cream font-satoshi text-[10px] font-bold px-2 py-0.5 rounded tracking-[0.06em] uppercase">
+                            Launching Soon
+                          </span>
+                        )}
+                        {!isComingSoon && p.compareAtPrice && !isOOS && (
                           <span className="absolute top-2.5 right-2.5 z-10 bg-terracotta text-terracotta-light font-satoshi text-[10px] font-bold px-2 py-0.5 rounded">
                             SALE
                           </span>
@@ -313,11 +335,18 @@ export default function ShopContent() {
                             alt={p.images?.[0]?.altText || p.name}
                             fill
                             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+                            className={`object-cover transition-transform duration-500 ease-out ${isComingSoon ? 'opacity-60' : 'group-hover:scale-[1.04]'}`}
                           />
                         ) : (
                           <div className="absolute inset-0 flex items-center justify-center text-earth-light">
                             <Package size={40} strokeWidth={1.25} aria-hidden />
+                          </div>
+                        )}
+                        {isComingSoon && (
+                          <div className="absolute inset-0 z-10 bg-cream/60 backdrop-blur-[1px] flex items-end justify-center pb-5">
+                            <span className="font-satoshi text-charcoal text-[11px] font-semibold uppercase tracking-[0.16em] bg-cream/95 px-3 py-1.5 rounded-full border border-sand">
+                              Launching Soon
+                            </span>
                           </div>
                         )}
                         {isOOS && (
@@ -327,8 +356,8 @@ export default function ShopContent() {
                             </span>
                           </div>
                         )}
-                        {/* Quick Add — hidden when out of stock */}
-                        {!isOOS && (() => {
+                        {/* Quick Add — hidden when out of stock or coming soon */}
+                        {!isOOS && !isComingSoon && (() => {
                           const limitMsg = limitById[p.id];
                           const showBar = hovered || Boolean(limitMsg);
                           return (
@@ -375,21 +404,29 @@ export default function ShopContent() {
                         {p.name}
                       </h3>
                       <div className="flex items-baseline gap-2 flex-wrap">
-                        {mrp && mrp > sp && (
-                          <span className="font-satoshi text-xs text-earth-light line-through">
-                            {formatPrice(mrp)}
+                        {isComingSoon ? (
+                          <span className="font-satoshi text-earth text-[12px] font-semibold italic">
+                            Coming soon
                           </span>
-                        )}
-                        <span className="font-clash font-medium text-honey-500 text-base">
-                          {formatPrice(sp)}
-                          {p.variants && p.variants.length > 1 && (
-                            <span className="font-satoshi text-earth text-[11px] font-normal ml-0.5">
-                              onwards
+                        ) : (
+                          <>
+                            {mrp && mrp > sp && (
+                              <span className="font-satoshi text-xs text-earth-light line-through">
+                                {formatPrice(mrp)}
+                              </span>
+                            )}
+                            <span className="font-clash font-medium text-honey-500 text-base">
+                              {formatPrice(sp)}
+                              {p.variants && p.variants.length > 1 && (
+                                <span className="font-satoshi text-earth text-[11px] font-normal ml-0.5">
+                                  onwards
+                                </span>
+                              )}
                             </span>
-                          )}
-                        </span>
+                          </>
+                        )}
                       </div>
-                    </Link>
+                    </CardWrapper>
                   </motion.div>
                 );
               })}

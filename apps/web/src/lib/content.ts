@@ -225,13 +225,29 @@ export const STATIC_CATEGORIES: Record<string, Category> = {
     imageUrl: null,
     sortOrder: 1
   },
+  'botanical-teas': {
+    id: 'cat_botanical_teas',
+    name: 'Botanical Teas',
+    slug: 'botanical-teas',
+    description: '100% natural, single-ingredient botanical flower teas. Caffeine-free, no added colors or preservatives, lab tested for purity.',
+    imageUrl: null,
+    sortOrder: 2
+  },
+  'super-snacks': {
+    id: 'cat_super_snacks',
+    name: 'Super Snacks',
+    slug: 'super-snacks',
+    description: 'High-protein, fibre-rich plant-based super snacks for your 5 PM cravings. Launching soon.',
+    imageUrl: null,
+    sortOrder: 3
+  },
   'gift-boxes': {
     id: 'cat_gift_boxes',
     name: 'Combos',
     slug: 'gift-boxes',
-    description: 'Curated collections and premium gift boxes of our finest wild forest honeys.',
+    description: 'Curated collections and premium gift boxes of our finest wild forest honeys, botanical flower teas and super snacks.',
     imageUrl: null,
-    sortOrder: 2
+    sortOrder: 4
   }
 };
 
@@ -625,6 +641,266 @@ export const STATIC_PRODUCTS: (Product & {
     },
     faqs: []
   },
+  // ============================================================
+  // BOTANICAL TEAS — Hibiscus, Chamomile, Blue Pea (100g pouches)
+  // ============================================================
+  {
+    id: 'prod_hibiscus_100',
+    name: 'Hibiscus Flower Tea',
+    slug: 'hibiscus-flower-tea',
+    sku: 'SM-BT-HIB-100',
+    categoryId: 'cat_botanical_teas',
+    category: STATIC_CATEGORIES['botanical-teas'],
+    shortDescription: '100% dried Roselle Hibiscus petals. Vibrant ruby brew, naturally tart, caffeine-free. No added colors, no preservatives.',
+    description: 'A vibrant, ruby-red brew made from 100% dried Roselle Hibiscus petals — nothing else. Known across the world as the "sour tea," hibiscus is prized for its naturally tart, cranberry-like taste and its rich pool of anthocyanins, vitamin C and polyphenols. Our petals are carefully sun-dried and sealed into resealable pouches to protect their color, aroma and antioxidant potency. Brew it hot for a cozy ruby cup, or cold-brew for a refreshing summer iced tea — one pouch, dozens of rituals, zero compromises.',
+    nutritionalBenefits: [
+      'Naturally rich in anthocyanins, vitamin C and polyphenols — plant antioxidants that help the body neutralise everyday oxidative stress',
+      'Traditionally sipped to help support healthy blood pressure and cardiovascular wellness',
+      'May help support healthy cholesterol and lipid balance as part of a balanced diet',
+      'Supports liver and metabolic wellness — a go-to brew in Ayurvedic and West African herbal traditions',
+      'Naturally caffeine-free — enjoy it morning, afternoon or evening without disturbing sleep',
+      'Aids hydration and digestion — a bright, tart cup that feels light on the stomach',
+      'Brewed cold with lemon and honey, it becomes a naturally sugar-free iced tea that beats any store-bought cooler',
+    ],
+    ingredients: '100% dried Roselle Hibiscus petals. No added flavors, no added colors, no preservatives, no sugar. NABL lab tested for purity.',
+    howToUse: [
+      'Hot Brew: Add 1 tsp of petals to 200 ml hot water (85–90°C). Steep 3–5 minutes and strain. Add a spoonful of SUMOSTA raw honey and a squeeze of lemon to taste.',
+      'Iced Hibiscus: Brew double-strength (2 tsp per 200 ml), let it cool, then pour over ice. Garnish with lemon, mint or orange slices for a refreshing afternoon cooler.',
+      'Hibiscus Mocktail Base: Mix cooled hibiscus brew with sparkling water, lime and a drizzle of raw honey — a sophisticated non-alcoholic spritz.',
+      'Immunity Morning Shot: Combine a strong 30 ml hibiscus concentrate with warm water, ginger and honey first thing in the morning to kick-start your day.',
+      'Hibiscus + Honey Face Rinse: Use a cooled brew as a gentle, antioxidant-rich final rinse after cleansing — a simple botanical ritual your skin will love.',
+    ],
+    trustBadges: ['No Preservatives', 'No Added Colors', 'Caffeine Free', 'Lab Tested for Purity'],
+    price: 399,
+    compareAtPrice: 449,
+    costPrice: null,
+    stock: 100,
+    lowStockThreshold: 10,
+    weight: 100,
+    tags: ['botanical-tea', 'hibiscus', 'caffeine-free', 'herbal', 'antioxidant'],
+    isFeatured: true,
+    isActive: true,
+    metaTitle: 'Hibiscus Flower Tea | 100% Natural Roselle Petals | SUMOSTA',
+    metaDescription: 'Buy SUMOSTA Hibiscus Flower Tea — 100% dried Roselle Hibiscus petals. Caffeine-free, antioxidant-rich, naturally tart. No preservatives, no added colors.',
+    images: [
+      { id: 'img_hib_1', url: '/images/products/hibiscus-tea-hero.png', altText: 'SUMOSTA Hibiscus Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+  {
+    id: 'prod_chamomile_100',
+    name: 'Chamomile Flower Tea',
+    slug: 'chamomile-flower-tea',
+    sku: 'SM-BT-CHA-100',
+    categoryId: 'cat_botanical_teas',
+    category: STATIC_CATEGORIES['botanical-teas'],
+    shortDescription: '100% dried whole Chamomile flowers. Gentle floral aroma, naturally calming, caffeine-free. No added flavors or colors.',
+    description: 'A classic calming brew made from 100% whole dried Chamomile flowers — nothing else. Chamomile has been loved for centuries for its soft apple-honey aroma, gentle floral sweetness and naturally soothing effect. Our flowers are harvested at full bloom, sun-dried whole (not crushed powder) and sealed into resealable pouches so you can smell the difference in every scoop. A perfect end-of-day cup — or an anytime cup if you simply love floral teas.',
+    nutritionalBenefits: [
+      'Natural calming aid — traditionally sipped before bed to help wind down after a busy day',
+      'May help support restful, uninterrupted sleep as part of a consistent evening ritual',
+      'Gentle on the digestive system — soothing for mild bloating and post-meal discomfort',
+      'Rich in apigenin and other flavonoid antioxidants',
+      'Mild anti-inflammatory properties — a comforting cup during seasonal weather changes',
+      'Naturally caffeine-free — safe for evenings, late-night work, and sipping with kids at home',
+      'Delicate, honey-like floral aroma — pairs beautifully with a drizzle of SUMOSTA raw honey',
+    ],
+    ingredients: '100% dried Chamomile flowers. No added flavors, no added colors, no preservatives, no sugar. NABL lab tested for purity.',
+    howToUse: [
+      'Evening Wind-Down: Add 1 tsp of flowers to 200 ml hot water (85–90°C). Steep 3–5 minutes and strain. Stir in a teaspoon of SUMOSTA raw honey 30–45 minutes before bed.',
+      'Chamomile Latte: Brew strong (2 tsp per 150 ml), strain, and top with warm, frothed milk (dairy or oat). A floral, caffeine-free alternative to your evening coffee.',
+      'Iced Chamomile Honey Cooler: Cold-brew 2 tsp in 250 ml chilled water for 4–6 hours in the fridge. Sweeten lightly with honey and a splash of lemon.',
+      'Post-Meal Settler: Sip a warm cup after heavy meals to help with a settled, lighter feeling in the gut.',
+      'Chamomile Compress: Cooled brew on a cotton pad makes a soothing eye compress after a long screen day.',
+    ],
+    trustBadges: ['No Preservatives', 'No Added Colors', 'Caffeine Free', 'Lab Tested for Purity'],
+    price: 499,
+    compareAtPrice: 549,
+    costPrice: null,
+    stock: 100,
+    lowStockThreshold: 10,
+    weight: 100,
+    tags: ['botanical-tea', 'chamomile', 'caffeine-free', 'calming', 'sleep'],
+    isFeatured: true,
+    isActive: true,
+    metaTitle: 'Chamomile Flower Tea | Whole Dried Flowers | SUMOSTA',
+    metaDescription: 'Buy SUMOSTA Chamomile Flower Tea — 100% whole dried chamomile flowers. Naturally calming, caffeine-free, no added flavors or colors.',
+    images: [
+      { id: 'img_cha_1', url: '/images/products/chamomile-tea-hero.png', altText: 'SUMOSTA Chamomile Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+  {
+    id: 'prod_bluepea_100',
+    name: 'Blue Pea Flower Tea',
+    slug: 'blue-pea-flower-tea',
+    sku: 'SM-BT-BPF-100',
+    categoryId: 'cat_botanical_teas',
+    category: STATIC_CATEGORIES['botanical-teas'],
+    shortDescription: '100% dried Butterfly Blue Pea flowers. Naturally deep-indigo brew that turns purple with lemon. Caffeine-free, no additives.',
+    description: 'A stunning, naturally indigo-blue brew made from 100% whole dried Butterfly Blue Pea (Clitoria ternatea) flowers. Known across South-East Asian wellness traditions for their ornamental beauty and rich anthocyanin content, these flowers transform into a vivid blue tea that shifts to deep purple the moment you add lemon — pure natural chemistry, no colorants, no gimmicks. Delicate, earthy and faintly floral, Blue Pea is the most Instagrammable (and most antioxidant-rich) cup in the botanical tea world.',
+    nutritionalBenefits: [
+      'Loaded with anthocyanins — the same class of antioxidants that make blueberries and dark cherries famously good for you',
+      'Traditionally used in South-East Asian wellness to help support eye health and healthy vision',
+      'Supports skin wellness by helping the body fight everyday oxidative stress',
+      'Traditionally sipped to help support focus and cognitive clarity',
+      'Naturally caffeine-free — a vivid, hydrating brew for any time of day',
+      'A natural food-colorant for conscious kitchens — colour dishes, drinks and desserts the way grandma used to, without chemicals',
+      'Add lemon and the colour shifts from indigo to royal purple — a perfectly natural, chemistry-driven party trick',
+    ],
+    ingredients: '100% dried Butterfly Blue Pea (Clitoria ternatea) flowers. No added flavors, no added colors, no preservatives, no sugar. NABL lab tested for purity.',
+    howToUse: [
+      'Hot Brew: Add 5–7 dried flowers (or 1 tsp) to 200 ml hot water (85–90°C). Steep 3–5 minutes, strain and enjoy the vivid indigo cup.',
+      'Colour-Changing Iced Tea: Brew strong, cool over ice, then add fresh lemon or lime — watch it turn deep purple instantly. Sweeten with SUMOSTA raw honey.',
+      'Blue Lemonade Mocktail: Mix cooled brew with sparkling water, lime juice and honey — a naturally coloured, Instagram-ready refresher.',
+      'Natural Food Colouring: Use concentrated brew in rice, kheer, panna cottas, mocktails or cocktails for a stunning natural indigo hue.',
+      'Pre-Focus Ritual: Sip a warm cup with raw honey 20 minutes before a long meeting or study block as a calming, antioxidant-rich lift.',
+    ],
+    trustBadges: ['No Preservatives', 'No Added Colors', 'Caffeine Free', 'Lab Tested for Purity'],
+    price: 449,
+    compareAtPrice: 499,
+    costPrice: null,
+    stock: 100,
+    lowStockThreshold: 10,
+    weight: 100,
+    tags: ['botanical-tea', 'blue-pea', 'butterfly-pea', 'caffeine-free', 'antioxidant', 'natural-color'],
+    isFeatured: true,
+    isActive: true,
+    metaTitle: 'Blue Pea Flower Tea | Butterfly Pea | SUMOSTA',
+    metaDescription: 'Buy SUMOSTA Blue Pea Flower Tea — 100% whole dried Butterfly Blue Pea flowers. Naturally caffeine-free, antioxidant-rich, colour-changing herbal brew.',
+    images: [
+      { id: 'img_bpf_1', url: '/images/products/bluepea-tea-hero.png', altText: 'SUMOSTA Blue Pea Flower Tea — 100g resealable pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+
+  // ============================================================
+  // SUPER SNACKS — Edamame (Launching Soon)
+  // ============================================================
+  {
+    id: 'prod_edamame_cheese_100',
+    name: 'Edamame Beans — Cheese',
+    slug: 'edamame-cheese',
+    sku: 'SM-SS-EDM-CH-100',
+    categoryId: 'cat_super_snacks',
+    category: STATIC_CATEGORIES['super-snacks'],
+    shortDescription: 'High-protein, fibre-rich roasted Edamame beans tossed in a mellow, cheesy coating. Launching soon.',
+    description: 'A crunchy, savoury super-snack made from roasted whole Edamame beans dusted with a mellow, cheesy seasoning. Each 100g pouch packs real plant-protein and dietary fibre — guilt-free fuel for your 5 PM hunger pangs. No palm oil. No MRPL additives. Just thoughtfully roasted beans and real seasoning. Full nutrition panel and launch details coming soon.',
+    nutritionalBenefits: [
+      'Naturally high in plant-based protein',
+      'Rich in dietary fibre to support a happy, satisfied gut',
+      'No palm oil, no refined sugars, no artificial flavors',
+      'Thoughtfully roasted (not fried) for a satisfying crunch',
+      'A better-for-you alternative to standard namkeen and chips',
+    ],
+    ingredients: 'Roasted Edamame beans, natural cheese seasoning, cold-pressed oil, salt. Full ingredient list coming on launch.',
+    trustBadges: ['High Protein', 'Fibre Rich', 'No Palm Oil', 'Launching Soon'],
+    price: 199,
+    compareAtPrice: null,
+    costPrice: null,
+    stock: 0,
+    lowStockThreshold: 0,
+    weight: 100,
+    tags: ['super-snack', 'edamame', 'high-protein', 'fibre-rich', 'coming-soon'],
+    isFeatured: false,
+    isActive: true,
+    comingSoon: true,
+    metaTitle: 'Edamame Beans — Cheese | SUMOSTA Super Snacks',
+    metaDescription: 'High-protein, fibre-rich roasted Edamame beans in a mellow cheesy coating. Launching soon on SUMOSTA.',
+    images: [
+      { id: 'img_edm_ch_1', url: '/images/products/edamame-cheese-hero.png', altText: 'SUMOSTA Edamame Beans — Cheese 100g pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+  {
+    id: 'prod_edamame_saltpepper_100',
+    name: 'Edamame Beans — Salt & Pepper',
+    slug: 'edamame-salt-pepper',
+    sku: 'SM-SS-EDM-SP-100',
+    categoryId: 'cat_super_snacks',
+    category: STATIC_CATEGORIES['super-snacks'],
+    shortDescription: 'High-protein, fibre-rich roasted Edamame beans with cracked black pepper and sea salt. Launching soon.',
+    description: 'A clean, grown-up super-snack made from roasted whole Edamame beans with just two headline flavors — sea salt and cracked black pepper. Each 100g pouch packs real plant-protein and dietary fibre for your 5 PM cravings. No palm oil. No artificial flavors. Just the bean, the seasoning, and the crunch. Full nutrition panel and launch details coming soon.',
+    nutritionalBenefits: [
+      'Naturally high in plant-based protein',
+      'Rich in dietary fibre to support a happy, satisfied gut',
+      'No palm oil, no refined sugars, no artificial flavors',
+      'Thoughtfully roasted (not fried) for a satisfying crunch',
+      'Clean, minimal seasoning — just sea salt and fresh cracked pepper',
+    ],
+    ingredients: 'Roasted Edamame beans, sea salt, cracked black pepper, cold-pressed oil. Full ingredient list coming on launch.',
+    trustBadges: ['High Protein', 'Fibre Rich', 'No Palm Oil', 'Launching Soon'],
+    price: 199,
+    compareAtPrice: null,
+    costPrice: null,
+    stock: 0,
+    lowStockThreshold: 0,
+    weight: 100,
+    tags: ['super-snack', 'edamame', 'high-protein', 'fibre-rich', 'coming-soon'],
+    isFeatured: false,
+    isActive: true,
+    comingSoon: true,
+    metaTitle: 'Edamame Beans — Salt & Pepper | SUMOSTA Super Snacks',
+    metaDescription: 'High-protein, fibre-rich roasted Edamame beans with sea salt and cracked pepper. Launching soon on SUMOSTA.',
+    images: [
+      { id: 'img_edm_sp_1', url: '/images/products/edamame-saltpepper-hero.png', altText: 'SUMOSTA Edamame Beans — Salt & Pepper 100g pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+  {
+    id: 'prod_edamame_masalamagic_100',
+    name: 'Edamame Beans — Masala Magic',
+    slug: 'edamame-masala-magic',
+    sku: 'SM-SS-EDM-MM-100',
+    categoryId: 'cat_super_snacks',
+    category: STATIC_CATEGORIES['super-snacks'],
+    shortDescription: 'High-protein, fibre-rich roasted Edamame beans with a bold Indian masala blend. Launching soon.',
+    description: 'A desi-style super-snack made from roasted whole Edamame beans tossed in a bold, nostalgic Indian masala blend. Each 100g pouch packs real plant-protein and dietary fibre — the kind of flavour-first namkeen your chai deserves. No palm oil. No artificial flavors. Just the bean, the masala, and the crunch. Full nutrition panel and launch details coming soon.',
+    nutritionalBenefits: [
+      'Naturally high in plant-based protein',
+      'Rich in dietary fibre to support a happy, satisfied gut',
+      'No palm oil, no refined sugars, no artificial flavors',
+      'Thoughtfully roasted (not fried) for a satisfying crunch',
+      'Bold Indian masala — a healthier alternative to classic namkeen',
+    ],
+    ingredients: 'Roasted Edamame beans, SUMOSTA masala blend (Indian spices & herbs), cold-pressed oil, salt. Full ingredient list coming on launch.',
+    trustBadges: ['High Protein', 'Fibre Rich', 'No Palm Oil', 'Launching Soon'],
+    price: 199,
+    compareAtPrice: null,
+    costPrice: null,
+    stock: 0,
+    lowStockThreshold: 0,
+    weight: 100,
+    tags: ['super-snack', 'edamame', 'high-protein', 'fibre-rich', 'masala', 'coming-soon'],
+    isFeatured: false,
+    isActive: true,
+    comingSoon: true,
+    metaTitle: 'Edamame Beans — Masala Magic | SUMOSTA Super Snacks',
+    metaDescription: 'High-protein, fibre-rich roasted Edamame beans tossed in a bold Indian masala. Launching soon on SUMOSTA.',
+    images: [
+      { id: 'img_edm_mm_1', url: '/images/products/edamame-masalamagic-hero.png', altText: 'SUMOSTA Edamame Beans — Masala Magic 100g pouch', sortOrder: 1, isPrimary: true }
+    ],
+    variants: [],
+    createdAt: '2026-11-01T00:00:00Z',
+    updatedAt: '2026-11-27T00:00:00Z',
+    faqs: [],
+  },
+
   {
     id: 'prod_trial_box_60g',
     name: 'The 5 Elements Collection',
@@ -666,46 +942,15 @@ export const STATIC_PRODUCTS: (Product & {
   }
 ];
 
+// The curated honey-combo PDPs (Heritage Trio / Forest Alchemy Duo) were
+// retired per the brand-direction rework — Combos are now a Build-Your-Own
+// experience at `/combos`, plus two signature trios (Botanical Teas, Edamame)
+// defined in `lib/gifting-combos.tsx`. STATIC_COMBOS is kept as an empty
+// array so downstream consumers (admin adapter, search index, combo PDP
+// generator) don't need to be refactored — they just see zero combo entries.
 export const STATIC_COMBOS: (ComboBundle & {
   variants?: { id: string; name: string; sku: string; priceAdjust: number; stock: number; }[];
-})[] = [
-  {
-    id: 'bundle_heritage_trio',
-    name: 'The Heritage Trio',
-    slug: 'heritage-trio',
-    description: 'Three of India\'s most storied forest honeys, united in one extraordinary set. The Heritage Trio brings together Organic Wild Forest Honey (250g), Artisanal Heritage Forest Honey (250g), and Bloodseed Forest Honey (250g) — each harvested from ancient indigenous forest ecosystems by tribal communities who have practiced sustainable honey gathering for generations. These are not interchangeable products: each carries a distinct terroir, a unique color, a specific medicinal character, and a story rooted in place. Together, they represent the full depth of India\'s wild honey heritage.',
-    price: 999,
-    compareAtPrice: 1299,
-    image: '/images/products/heritage-250-hero.png',
-    products: ['prod_wf_honey_500', 'prod_tribal_500', 'prod_raktbeej_500'],
-    benefitsLabel: 'Why this Trio',
-    benefitsBody: [
-      'Organic Wild Forest Honey anchors the trio with its broad-spectrum floral complexity — a balanced, versatile everyday honey rich in enzymes and natural antioxidants from the biodiverse forests of Madhya Pradesh, Uttar Pradesh, and Chhattisgarh.',
-      'Artisanal Heritage Forest Honey brings depth and heritage — a rare, slow-granulating variety harvested by Gond tribal communities using centuries-old bark-hive techniques. Its dark amber, resinous character reflects an ecosystem untouched by modern agriculture.',
-      'Bloodseed Forest Honey completes the trio with therapeutic power — the reddish-amber wild honey from the protected Abujhmarh reserve, prized for its high bio-available iron content, natural anthocyanins, and warm, spicy finish that sets it apart from any commercial honey.',
-      'Together, these three honeys span the spectrum from balanced wellness to deep, mineral-rich forest medicine — making The Heritage Trio the ideal way to explore raw Indian forest honey at its finest.',
-      'All three are NABL lab tested for purity and quality, ethically harvested by indigenous communities, and bottled without heat, filtration, or additives.'
-    ],
-    variants: [
-      { id: 'var_ht_250g', name: '250g Combo Set', sku: 'SM-CB-HT-250', priceAdjust: 0, stock: 30 }
-    ]
-  },
-  {
-    id: 'bundle_forest_alchemy',
-    name: 'The Forest Alchemy Duo',
-    slug: 'forest-alchemy-duo',
-    description: 'Two of India\'s rarest forest honeys, brought together for those who seek the extraordinary. The Forest Alchemy Duo pairs Rare Dammer Bee Honey (250g) — harvested from stingless Meliponini bees in Kerala\'s ancient rainforests — with Canopy Dew Forest Honey (250g) — a remarkable honeydew variety collected from the forest canopy of Kandhamal\'s pristine sal and teak forests. Both are among the most unusual and sought-after raw honeys in India, prized by healers, chefs, and connoisseurs alike.',
-    price: 999,
-    compareAtPrice: 1299,
-    image: '/images/products/canopy-250-hero.png',
-    products: ['prod_stingless_250', 'prod_honeydew_500'],
-    benefitsLabel: 'Why this Duo',
-    benefitsBody: 'Rare Dammer Bee Honey brings the ancient wisdom of stingless-bee honey — naturally lower in sugar, higher in organic acids, with a distinctive tangy-sweet profile uniquely suited for immune support and oral health. Canopy Dew Forest Honey adds a mineral-rich, complex sweetness derived not from flower nectar but from the concentrated forest canopy secretions gathered by wild bees. Together, they represent two completely different expressions of honey at its most elemental — complementary in character, extraordinary in origin, and unlike anything found in mainstream markets.',
-    variants: [
-      { id: 'var_fa_250g', name: '250g Combo Set', sku: 'SM-CB-FA-250', priceAdjust: 0, stock: 15 }
-    ]
-  }
-];
+})[] = [];
 
 export const STATIC_FAQS: FAQItem[] = [
   {

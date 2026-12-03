@@ -11,11 +11,23 @@ export const SITE_CONFIG = {
 };
 
 export const NAV_LINKS = [
-  { href: '/',                  label: 'Home' },
-  { href: '/shop',              label: 'Shop' },
-  { href: '/shop/gift-boxes',   label: 'Combos' },
-  { href: '/about',             label: 'Our Story' },
-  { href: '/evidence-hub',      label: 'Evidence Hub' },
+  { href: '/',             label: 'Home' },
+  { href: '/shop',         label: 'Shop' },
+  { href: '/combos',       label: 'Combos' },
+  { href: '/about',        label: 'Our Story' },
+  { href: '/evidence-hub', label: 'Evidence Hub' },
+] as const;
+
+/**
+ * Sub-items shown under the "Shop" nav entry (desktop hover dropdown + mobile
+ * accordion). These are the three storefront category landing pages. Edamame
+ * products under Super Snacks render with a "Launching Soon" overlay until
+ * launch; the link still resolves to a valid category page today.
+ */
+export const SHOP_SUBNAV = [
+  { label: 'Raw Honey',      href: '/shop/raw-honey' },
+  { label: 'Botanical Teas', href: '/shop/botanical-teas' },
+  { label: 'Super Snacks',   href: '/shop/super-snacks' },
 ] as const;
 
 /**
@@ -26,15 +38,19 @@ export const NAV_LINKS = [
  * import from this array so the labels stay in lock-step with the storefront.
  */
 export const NAV_CATEGORIES = [
-  { slug: 'raw-honey',  label: 'Raw Honey',            href: '/shop/raw-honey' },
-  { slug: 'gift-boxes', label: 'Combos',                href: '/shop/gift-boxes' },
+  { slug: 'raw-honey',       label: 'Raw Honey',       href: '/shop/raw-honey' },
+  { slug: 'botanical-teas',  label: 'Botanical Teas',  href: '/shop/botanical-teas' },
+  { slug: 'super-snacks',    label: 'Super Snacks',    href: '/shop/super-snacks' },
+  { slug: 'gift-boxes',      label: 'Combos',          href: '/combos' },
 ] as const;
 
 export const FOOTER_LINKS = {
   shop: [
-    { href: '/shop',              label: 'All Products' },
-    { href: '/shop/raw-honey',    label: 'Raw Honey' },
-    { href: '/shop/gift-boxes',   label: 'Combos' },
+    { href: '/shop',                 label: 'All Products' },
+    { href: '/shop/raw-honey',       label: 'Raw Honey' },
+    { href: '/shop/botanical-teas',  label: 'Botanical Teas' },
+    { href: '/shop/super-snacks',    label: 'Super Snacks' },
+    { href: '/combos',               label: 'Combos' },
   ],
   company: [
     { href: '/about',             label: 'Our Story' },

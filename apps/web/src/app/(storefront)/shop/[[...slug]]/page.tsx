@@ -5,19 +5,17 @@ export function generateStaticParams() {
   return [
     { slug: [] },
     { slug: ['raw-honey'] },
-    { slug: ['superfoods'] },
-    { slug: ['spreads'] },
-    { slug: ['honey-nuts'] },
+    { slug: ['botanical-teas'] },
+    { slug: ['super-snacks'] },
     { slug: ['gift-boxes'] },
   ];
 }
 
 const CATEGORY_META: Record<string, { title: string; description: string; path: string }> = {
-  'raw-honey':  { title: 'Raw Honey — Single-Origin Wild Honey', description: 'Explore our raw, unprocessed single-origin honeys from Western Ghats, Sundarbans, and Himalayan foothills.', path: '/shop/raw-honey' },
-  'gift-boxes': { title: 'Honey Gift Boxes & Bundles',           description: 'Curated SUMOSTA honey gift boxes and multi-jar bundles — Duo, Trio, Quartet & 5-Pack.',            path: '/shop/gift-boxes' },
-  'superfoods': { title: 'Honey Superfoods',                     description: 'Nutrient-dense honey superfood combinations.',                                                    path: '/shop/superfoods' },
-  'spreads':    { title: 'Honey Spreads',                        description: 'Handcrafted flavoured honey spreads.',                                                            path: '/shop/spreads' },
-  'honey-nuts': { title: 'Honey with Nuts',                      description: 'Raw honey blended with dry fruits and nuts.',                                                    path: '/shop/honey-nuts' },
+  'raw-honey':      { title: 'Raw Honey — Single-Origin Wild Honey', description: 'Explore our raw, unprocessed single-origin honeys from Western Ghats, Sundarbans, and Himalayan foothills.',           path: '/shop/raw-honey' },
+  'botanical-teas': { title: 'Botanical Flower Teas — 100% Natural', description: 'Single-ingredient botanical flower teas — Hibiscus, Chamomile, Blue Pea. Caffeine-free, no added colours, lab tested.', path: '/shop/botanical-teas' },
+  'super-snacks':   { title: 'Super Snacks — High-Protein Edamame',  description: 'High-protein, fibre-rich roasted Edamame beans in three flavours. Launching soon on SUMOSTA.',                          path: '/shop/super-snacks' },
+  'gift-boxes':     { title: 'Honey Gift Boxes & Bundles',           description: 'Curated SUMOSTA honey gift boxes and multi-jar bundles.',                                                                path: '/shop/gift-boxes' },
 };
 
 export function generateMetadata({ params }: { params: { slug?: string[] } }): Metadata {

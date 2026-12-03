@@ -161,6 +161,19 @@ export default function Navbar() {
         </nav>
 
         <style>{`
+          /* Invisible bridge across the gap between "Shop" and the dropdown.
+             Without this, the 8px mt-2 gap isn't hoverable — the cursor loses
+             the :hover state while crossing it and the panel snaps shut. */
+          .sum-shop-trigger::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            height: 14px;
+            background: transparent;
+            pointer-events: auto;
+          }
           .sum-shop-trigger:hover > .sum-shop-panel,
           .sum-shop-trigger:focus-within > .sum-shop-panel {
             opacity: 1;

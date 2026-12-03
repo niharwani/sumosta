@@ -1,6 +1,14 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+
+type ProductCategory = 'raw-honey' | 'botanical-teas' | 'super-snacks';
+
+const CATEGORY_LABELS: Record<ProductCategory, string> = {
+  'raw-honey':      'Raw Honey',
+  'botanical-teas': 'Botanical Teas',
+  'super-snacks':   'Super Snacks',
+};
 
 type Study = { title: string; journal: string; href: string; note: string };
 type Specimen = {
@@ -12,7 +20,17 @@ type Specimen = {
   studies: Study[];
 };
 
-const RESEARCH_STUDIES: Specimen[] = [
+type Cert = {
+  name: string;
+  desc: string;
+  pdfUrl?: string;
+  pdfLabel?: string;
+};
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RAW HONEY — research + certifications (fully populated)
+// ─────────────────────────────────────────────────────────────────────────────
+const RAW_HONEY_RESEARCH: Specimen[] = [
   {
     honey: 'Rare Dammer Bee Honey',
     accent: '#D4891A',
@@ -171,12 +189,7 @@ const RESEARCH_STUDIES: Specimen[] = [
   },
 ];
 
-const CERTIFICATIONS: {
-  name: string;
-  desc: string;
-  pdfUrl: string;
-  pdfLabel: string;
-}[] = [
+const RAW_HONEY_CERTIFICATIONS: Cert[] = [
   {
     name: 'NABL accredited lab testing',
     desc: 'Every production batch is independently tested at a National Accreditation Board for Testing and Calibration Laboratories (NABL) accredited facility for purity, moisture content, HMF levels, adulteration markers, and absence of antibiotics. Full consolidated report available below; per-SKU reports are on each product page.',
@@ -197,12 +210,183 @@ const CERTIFICATIONS: {
   },
 ];
 
-const TOTAL_PAPERS = RESEARCH_STUDIES.reduce((n, s) => n + s.studies.length, 0);
+// ─────────────────────────────────────────────────────────────────────────────
+// BOTANICAL TEAS — research + certifications
+// Research references from peer-reviewed PubMed/MDPI/ResearchGate papers.
+// Certifications: FSSAI covers the whole brand; NABL synthetic-color test
+// reports for Hibiscus / Chamomile / Blue Pea pouches are due Dec 2026.
+// ─────────────────────────────────────────────────────────────────────────────
+const BOTANICAL_TEAS_RESEARCH: Specimen[] = [
+  {
+    honey: 'Hibiscus Flower Tea',
+    accent: '#C4573A',
+    tag: 'Heart & blood pressure',
+    claim: 'The vibrant ruby brew that may help support healthy blood pressure and cardiovascular wellness.',
+    science: 'Hibiscus sabdariffa (Roselle) is one of the most studied botanical teas in modern phytotherapy. Its calyces are naturally rich in anthocyanins, organic acids and polyphenols. Multiple clinical and preclinical reviews report favourable effects on systolic and diastolic blood pressure within normal ranges when consumed as a regular daily brew, alongside positive outcomes on lipid metabolism and oxidative-stress markers in adults.',
+    studies: [
+      {
+        title: 'Hibiscus sabdariffa L. in the treatment of hypertension and hyperlipidemia: a comprehensive review of animal and human studies',
+        journal: 'Fitoterapia / NIH PubMed Central',
+        href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3993484/',
+        note: 'Comprehensive clinical review of hibiscus tea\'s effect on blood pressure and lipid profiles across animal and human trials',
+      },
+      {
+        title: 'Hibiscus sabdariffa L. — A phytochemical and pharmacological review',
+        journal: 'Food Chemistry / PubMed',
+        href: 'https://pubmed.ncbi.nlm.nih.gov/24996414/',
+        note: 'Peer-reviewed phytochemical profile of Roselle hibiscus — anthocyanins, polyphenols, organic acids — and their documented bioactivities',
+      },
+      {
+        title: 'Health effects of Hibiscus sabdariffa: An integrative review',
+        journal: 'MDPI Foods',
+        href: 'https://www.mdpi.com/2304-8158/11/2/224',
+        note: 'Integrative review of hibiscus\'s antioxidant, metabolic, and cardiovascular effects across published clinical evidence',
+      },
+    ],
+  },
+  {
+    honey: 'Chamomile Flower Tea',
+    accent: '#D4B04A',
+    tag: 'Calm & sleep',
+    claim: 'A gentle, ancient brew traditionally sipped to help wind down and support restful sleep.',
+    science: 'Matricaria chamomilla (German chamomile) contains apigenin and a suite of flavonoid antioxidants studied for mild anxiolytic, sleep-supportive and digestive-settling effects. Standardised chamomile extract trials have documented promising, well-tolerated outcomes for generalized anxiety and primary insomnia. Additional in-vitro work documents anti-inflammatory and antioxidant activity relevant to everyday wellness.',
+    studies: [
+      {
+        title: 'Chamomile: A herbal medicine of the past with a bright future',
+        journal: 'Molecular Medicine Reports / NIH PubMed Central',
+        href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2995283/',
+        note: 'Peer-reviewed overview of chamomile phytochemistry, apigenin bioactivity, and traditional and modern therapeutic applications',
+      },
+      {
+        title: 'Preliminary examination of the efficacy and safety of a standardized chamomile extract for chronic primary insomnia',
+        journal: 'BMC Complementary and Alternative Medicine / NIH PubMed Central',
+        href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3198755/',
+        note: 'Pilot clinical trial evaluating standardised chamomile extract in primary insomnia — safety and sleep-quality outcomes',
+      },
+      {
+        title: 'Long-term chamomile (Matricaria chamomilla L.) treatment for generalized anxiety disorder',
+        journal: 'Phytomedicine / NIH PubMed Central',
+        href: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5646235/',
+        note: 'Randomised long-term trial of chamomile extract in generalized anxiety disorder — tolerability and relapse-prevention outcomes',
+      },
+    ],
+  },
+  {
+    honey: 'Blue Pea Flower Tea',
+    accent: '#3B5BA5',
+    tag: 'Antioxidants & vision',
+    claim: 'The naturally indigo brew packed with anthocyanins — Instagram-ready chemistry, real pharmacological pedigree.',
+    science: 'Clitoria ternatea (butterfly pea / Aparajita) flowers are among the most anthocyanin-dense natural food sources documented. Decades of pharmacological review record traditional Ayurvedic uses alongside modern antioxidant, nootropic (memory/cognition-supportive) and ocular-supportive assays. The characteristic indigo-to-purple colour shift with pH change is a direct visual demonstration of the bioactive anthocyanin content — the same class of compounds that make blueberries famously heart- and brain-healthy.',
+    studies: [
+      {
+        title: 'The Ayurvedic medicine Clitoria ternatea — From traditional use to scientific assessment',
+        journal: 'Journal of Ethnopharmacology / PubMed',
+        href: 'https://pubmed.ncbi.nlm.nih.gov/18688966/',
+        note: 'Comprehensive peer-reviewed assessment of Clitoria ternatea from traditional Ayurvedic documentation through to modern pharmacological testing',
+      },
+      {
+        title: 'Clitoria ternatea L.: Old and new findings',
+        journal: 'Phytochemistry Reviews / ResearchGate',
+        href: 'https://www.researchgate.net/publication/263047411_Clitoria_ternatea_L_Old_and_new_findings',
+        note: 'Phytochemical review of butterfly pea — ternatins, anthocyanins, flavonoids — and their established bioactivities',
+      },
+      {
+        title: 'Butterfly pea (Clitoria ternatea), a cyanogenic plant: A review of its botanical aspects, chemistry and biological activities',
+        journal: 'MDPI Plants',
+        href: 'https://www.mdpi.com/2223-7747/13/13/1738',
+        note: 'Peer-reviewed botanical and pharmacological review including antioxidant, nootropic and ocular-health assays',
+      },
+    ],
+  },
+];
+
+const BOTANICAL_TEAS_CERTIFICATIONS: Cert[] = [
+  {
+    name: 'FSSAI registered',
+    desc: 'SUMOSTA botanical teas are produced under the same FSSAI-registered food-safety regime as the rest of our line, meeting mandated quality parameters under Indian food law.',
+    pdfUrl: '/certificates/YATRIS_FSSAI.pdf',
+    pdfLabel: 'FSSAI certificate',
+  },
+  {
+    name: 'NABL lab testing — synthetic colour & purity',
+    desc: 'Every botanical tea batch (Hibiscus, Chamomile, Blue Pea) is independently tested at a NABL-accredited facility for synthetic colour additives and purity markers. Consolidated reports are being finalised and will be published here from December 2026.',
+  },
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SUPER SNACKS — launching soon placeholders.
+// ─────────────────────────────────────────────────────────────────────────────
+const SUPER_SNACKS_RESEARCH: Specimen[] = [];
+const SUPER_SNACKS_CERTIFICATIONS: Cert[] = [];
+
+const RESEARCH_BY_CATEGORY: Record<ProductCategory, Specimen[]> = {
+  'raw-honey':      RAW_HONEY_RESEARCH,
+  'botanical-teas': BOTANICAL_TEAS_RESEARCH,
+  'super-snacks':   SUPER_SNACKS_RESEARCH,
+};
+
+const CERTIFICATIONS_BY_CATEGORY: Record<ProductCategory, Cert[]> = {
+  'raw-honey':      RAW_HONEY_CERTIFICATIONS,
+  'botanical-teas': BOTANICAL_TEAS_CERTIFICATIONS,
+  'super-snacks':   SUPER_SNACKS_CERTIFICATIONS,
+};
+
+const CATEGORY_ORDER: ProductCategory[] = ['raw-honey', 'botanical-teas', 'super-snacks'];
+
+// Totals across every category — drives the "receipts strip" line.
+const TOTAL_SPECIMENS =
+  RAW_HONEY_RESEARCH.length + BOTANICAL_TEAS_RESEARCH.length + SUPER_SNACKS_RESEARCH.length;
+const TOTAL_PAPERS = [
+  ...RAW_HONEY_RESEARCH,
+  ...BOTANICAL_TEAS_RESEARCH,
+  ...SUPER_SNACKS_RESEARCH,
+].reduce((n, s) => n + s.studies.length, 0);
+const TOTAL_CERTIFICATIONS =
+  RAW_HONEY_CERTIFICATIONS.length +
+  BOTANICAL_TEAS_CERTIFICATIONS.length +
+  SUPER_SNACKS_CERTIFICATIONS.length;
 
 // Two-digit zero-padded label. Kept out of JSX so grep-for-string stays clean.
 const pad2 = (n: number) => n.toString().padStart(2, '0');
 
+interface CategoryTabsProps {
+  active: ProductCategory;
+  onChange: (c: ProductCategory) => void;
+  idPrefix: string;
+}
+
+function CategoryTabs({ active, onChange, idPrefix }: CategoryTabsProps) {
+  return (
+    <div role="tablist" aria-label="Product category" className="eh-tabs">
+      {CATEGORY_ORDER.map((c) => {
+        const isActive = c === active;
+        return (
+          <button
+            key={c}
+            id={`${idPrefix}-${c}`}
+            role="tab"
+            type="button"
+            aria-selected={isActive}
+            aria-controls={`${idPrefix}-panel-${c}`}
+            tabIndex={isActive ? 0 : -1}
+            onClick={() => onChange(c)}
+            className={`eh-tab ${isActive ? 'eh-tab--active' : ''}`}
+          >
+            {CATEGORY_LABELS[c]}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function EvidenceHubPage() {
+  const [certsTab, setCertsTab] = useState<ProductCategory>('raw-honey');
+  const [researchTab, setResearchTab] = useState<ProductCategory>('raw-honey');
+
+  const certsForTab = CERTIFICATIONS_BY_CATEGORY[certsTab];
+  const specimensForTab = RESEARCH_BY_CATEGORY[researchTab];
+
   useEffect(() => {
     const reveal = () => {
       document.querySelectorAll('[data-reveal]').forEach((el) => {
@@ -215,7 +399,7 @@ export default function EvidenceHubPage() {
     window.addEventListener('scroll', reveal, { passive: true });
     reveal();
     return () => window.removeEventListener('scroll', reveal);
-  }, []);
+  }, [certsTab, researchTab]);
 
   return (
     <div className="eh-root">
@@ -227,7 +411,7 @@ export default function EvidenceHubPage() {
             In a world of marketing claims,<br />we chose scientific facts.
           </h1>
           <p className="eh-hero-lede">
-            Every claim we make is backed by peer-reviewed research, NABL-certified lab testing, and organic certification. This is our commitment to transparency — a living record of the science behind SUMOSTA.
+            Every claim we make is backed by peer-reviewed research, NABL-certified lab testing, and organic certification. This is our commitment to transparency — a living record of the science behind SUMOSTA, across Raw Honey, Botanical Teas, and Super Snacks.
           </p>
           <div className="eh-hero-ctas">
             <a href="#certifications" className="eh-btn eh-btn--primary">View certifications</a>
@@ -239,11 +423,13 @@ export default function EvidenceHubPage() {
       {/* ── RECEIPTS STRIP ───────────────────────────────────────────── */}
       <section aria-label="At a glance" className="eh-strip">
         <div className="eh-strip-inner">
-          <span className="eh-strip-item"><b>{pad2(RESEARCH_STUDIES.length)}</b> Specimens</span>
+          <span className="eh-strip-item"><b>{pad2(TOTAL_SPECIMENS)}</b> Specimens</span>
           <span className="eh-strip-dot" aria-hidden>·</span>
           <span className="eh-strip-item"><b>{pad2(TOTAL_PAPERS)}</b> Peer-reviewed papers</span>
           <span className="eh-strip-dot" aria-hidden>·</span>
-          <span className="eh-strip-item"><b>{pad2(CERTIFICATIONS.length)}</b> Certifications</span>
+          <span className="eh-strip-item"><b>{pad2(TOTAL_CERTIFICATIONS)}</b> Certifications</span>
+          <span className="eh-strip-dot" aria-hidden>·</span>
+          <span className="eh-strip-item"><b>03</b> Categories</span>
         </div>
       </section>
 
@@ -252,115 +438,168 @@ export default function EvidenceHubPage() {
         <header className="eh-section-head" data-reveal>
           <p className="eh-eyebrow">Certifications</p>
           <h2 className="eh-h2">Third-party verified. Every batch.</h2>
+          <p className="eh-section-lede">
+            Independent lab reports and government-accredited certifications — organised by product category below.
+          </p>
         </header>
 
-        <ol className="eh-cert-list">
-          {CERTIFICATIONS.map((cert, i) => (
-            <li key={cert.name} data-reveal className="eh-cert">
-              <span className="eh-cert-num" aria-hidden>{pad2(i + 1)}</span>
-              <div className="eh-cert-body">
-                <h3 className="eh-cert-name">{cert.name}</h3>
-                <p className="eh-cert-desc">{cert.desc}</p>
-                <a
-                  href={cert.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="eh-download"
-                >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                    <polyline points="7 10 12 15 17 10" />
-                    <line x1="12" y1="15" x2="12" y2="3" />
-                  </svg>
-                  <span>{cert.pdfLabel}</span>
-                </a>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <CategoryTabs
+          active={certsTab}
+          onChange={setCertsTab}
+          idPrefix="eh-cert-tab"
+        />
+
+        <div
+          role="tabpanel"
+          id={`eh-cert-tab-panel-${certsTab}`}
+          aria-labelledby={`eh-cert-tab-${certsTab}`}
+          className="eh-tabpanel"
+        >
+          {certsForTab.length > 0 ? (
+            <ol className="eh-cert-list">
+              {certsForTab.map((cert, i) => (
+                <li key={cert.name} data-reveal className="eh-cert">
+                  <span className="eh-cert-num" aria-hidden>{pad2(i + 1)}</span>
+                  <div className="eh-cert-body">
+                    <h3 className="eh-cert-name">{cert.name}</h3>
+                    <p className="eh-cert-desc">{cert.desc}</p>
+                    {cert.pdfUrl && cert.pdfLabel && (
+                      <a
+                        href={cert.pdfUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="eh-download"
+                      >
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                          <polyline points="7 10 12 15 17 10" />
+                          <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        <span>{cert.pdfLabel}</span>
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <div className="eh-empty" data-reveal>
+              <p className="eh-block-label">Launching Soon</p>
+              <p className="eh-empty-text">
+                SUMOSTA {CATEGORY_LABELS[certsTab]} are launching soon. Certifications and lab reports will be published here on launch day.
+              </p>
+            </div>
+          )}
+        </div>
       </section>
 
       {/* ── SPECIMENS INDEX + LIST ───────────────────────────────────── */}
       <section id="research" className="eh-section">
         <header className="eh-section-head" data-reveal>
           <p className="eh-eyebrow">Research</p>
-          <h2 className="eh-h2">The science behind each honey.</h2>
+          <h2 className="eh-h2">The science, by product category.</h2>
           <p className="eh-section-lede">
-            Six honeys. Fifteen peer-reviewed sources. Links below lead to NIH PubMed, MDPI, ScienceDirect, and ResearchGate — we don&apos;t fabricate claims, we summarise published science.
+            Links below lead to NIH PubMed, MDPI, ScienceDirect, and ResearchGate — we don&apos;t fabricate claims, we summarise published peer-reviewed science.
           </p>
         </header>
 
-        {/* Jump-to index — useful on mobile with 6 long specimens */}
-        <nav aria-label="Jump to specimen" className="eh-index" data-reveal>
-          <span className="eh-index-label">Jump to</span>
-          <ul className="eh-index-list">
-            {RESEARCH_STUDIES.map((s, i) => (
-              <li key={s.honey}>
-                <a href={`#specimen-${i + 1}`} className="eh-index-chip">
-                  <span className="eh-index-num">{pad2(i + 1)}</span>
-                  <span className="eh-index-name">{s.honey}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <CategoryTabs
+          active={researchTab}
+          onChange={setResearchTab}
+          idPrefix="eh-research-tab"
+        />
 
-        <div className="eh-specimens">
-          {RESEARCH_STUDIES.map((s, i) => (
-            <article
-              key={s.honey}
-              id={`specimen-${i + 1}`}
-              data-reveal
-              className="eh-specimen"
-            >
-              <header className="eh-specimen-head">
-                <p className="eh-specimen-label" style={{ color: s.accent }}>
-                  Specimen — {pad2(i + 1)}
-                </p>
-                <h3 className="eh-specimen-name">{s.honey}</h3>
-                <p className="eh-specimen-tag">{s.tag}</p>
-              </header>
+        <div
+          role="tabpanel"
+          id={`eh-research-tab-panel-${researchTab}`}
+          aria-labelledby={`eh-research-tab-${researchTab}`}
+          className="eh-tabpanel"
+        >
+          {specimensForTab.length > 0 ? (
+            <>
+              {/* Jump-to index — useful on mobile with long specimen lists */}
+              {specimensForTab.length > 2 && (
+                <nav aria-label="Jump to specimen" className="eh-index" data-reveal>
+                  <span className="eh-index-label">Jump to</span>
+                  <ul className="eh-index-list">
+                    {specimensForTab.map((s, i) => (
+                      <li key={s.honey}>
+                        <a href={`#specimen-${researchTab}-${i + 1}`} className="eh-index-chip">
+                          <span className="eh-index-num">{pad2(i + 1)}</span>
+                          <span className="eh-index-name">{s.honey}</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </nav>
+              )}
 
-              <div
-                className="eh-claim"
-                style={{ borderLeftColor: s.accent }}
-              >
-                <p className="eh-block-label">The claim</p>
-                <p className="eh-claim-text">{s.claim}</p>
+              <div className="eh-specimens">
+                {specimensForTab.map((s, i) => (
+                  <article
+                    key={s.honey}
+                    id={`specimen-${researchTab}-${i + 1}`}
+                    data-reveal
+                    className="eh-specimen"
+                  >
+                    <header className="eh-specimen-head">
+                      <p className="eh-specimen-label" style={{ color: s.accent }}>
+                        Specimen — {pad2(i + 1)}
+                      </p>
+                      <h3 className="eh-specimen-name">{s.honey}</h3>
+                      <p className="eh-specimen-tag">{s.tag}</p>
+                    </header>
+
+                    <div
+                      className="eh-claim"
+                      style={{ borderLeftColor: s.accent }}
+                    >
+                      <p className="eh-block-label">The claim</p>
+                      <p className="eh-claim-text">{s.claim}</p>
+                    </div>
+
+                    <div className="eh-science">
+                      <p className="eh-block-label">The science</p>
+                      <p className="eh-science-text">{s.science}</p>
+                    </div>
+
+                    <div className="eh-evidence">
+                      <p className="eh-block-label">
+                        Evidence — {pad2(s.studies.length)} {s.studies.length === 1 ? 'paper' : 'papers'}
+                      </p>
+                      <ol className="eh-papers">
+                        {s.studies.map((paper, j) => (
+                          <li key={paper.href} className="eh-paper">
+                            <a
+                              href={paper.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="eh-paper-link"
+                            >
+                              <span className="eh-paper-num" aria-hidden>{pad2(j + 1)}</span>
+                              <span className="eh-paper-body">
+                                <span className="eh-paper-title">{paper.title}</span>
+                                <span className="eh-paper-journal">{paper.journal}</span>
+                                <span className="eh-paper-note">{paper.note}</span>
+                              </span>
+                              <span className="eh-paper-arrow" aria-hidden>↗</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+                  </article>
+                ))}
               </div>
-
-              <div className="eh-science">
-                <p className="eh-block-label">The science</p>
-                <p className="eh-science-text">{s.science}</p>
-              </div>
-
-              <div className="eh-evidence">
-                <p className="eh-block-label">
-                  Evidence — {pad2(s.studies.length)} {s.studies.length === 1 ? 'paper' : 'papers'}
-                </p>
-                <ol className="eh-papers">
-                  {s.studies.map((paper, j) => (
-                    <li key={paper.href} className="eh-paper">
-                      <a
-                        href={paper.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="eh-paper-link"
-                      >
-                        <span className="eh-paper-num" aria-hidden>{pad2(j + 1)}</span>
-                        <span className="eh-paper-body">
-                          <span className="eh-paper-title">{paper.title}</span>
-                          <span className="eh-paper-journal">{paper.journal}</span>
-                          <span className="eh-paper-note">{paper.note}</span>
-                        </span>
-                        <span className="eh-paper-arrow" aria-hidden>↗</span>
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </div>
-            </article>
-          ))}
+            </>
+          ) : (
+            <div className="eh-empty" data-reveal>
+              <p className="eh-block-label">Launching Soon</p>
+              <p className="eh-empty-text">
+                SUMOSTA {CATEGORY_LABELS[researchTab]} are launching soon. Published research summaries and references will go live here on launch day.
+              </p>
+            </div>
+          )}
         </div>
       </section>
 
@@ -369,7 +608,7 @@ export default function EvidenceHubPage() {
         <div className="eh-disclaimer-inner">
           <p className="eh-block-label">Disclaimer</p>
           <p className="eh-disclaimer-text">
-            The scientific studies referenced on this page are independent third-party research published in peer-reviewed journals. SUMOSTA summarises these findings for educational purposes only. Our products are food products, not medicines, and are not intended to diagnose, treat, cure, or prevent any disease. Consult a qualified healthcare professional before using honey for specific health conditions.
+            The scientific studies referenced on this page are independent third-party research published in peer-reviewed journals. SUMOSTA summarises these findings for educational purposes only. Our products are food products, not medicines, and are not intended to diagnose, treat, cure, or prevent any disease. Consult a qualified healthcare professional before using honey or botanical teas for specific health conditions.
           </p>
           <Link href="/shop" className="eh-btn eh-btn--primary eh-btn--wideOnMobile">
             Shop the collection →
@@ -529,7 +768,7 @@ export default function EvidenceHubPage() {
         }
         .eh-section-head {
           max-width: 1100px;
-          margin: 0 auto 32px;
+          margin: 0 auto 24px;
         }
         .eh-h2 {
           font-family: var(--font-bricolage), sans-serif;
@@ -545,6 +784,77 @@ export default function EvidenceHubPage() {
           line-height: 1.6;
           color: #5C4A32;
           margin: 12px 0 0;
+          max-width: 620px;
+        }
+
+        /* ── CATEGORY TABS ─────────────────────────────────────── */
+        .eh-tabs {
+          max-width: 1100px;
+          margin: 0 auto 28px;
+          display: flex;
+          gap: 6px;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          padding-bottom: 4px;
+        }
+        .eh-tabs::-webkit-scrollbar { display: none; }
+        .eh-tab {
+          flex-shrink: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 10px 18px;
+          background: #FFFDF8;
+          border: 1px solid #F0E6D3;
+          border-radius: 999px;
+          color: #5C4A32;
+          font-family: var(--font-bricolage), sans-serif;
+          font-weight: 600;
+          font-size: 13px;
+          line-height: 1;
+          cursor: pointer;
+          transition: background .18s ease, color .18s ease, border-color .18s ease;
+          min-height: 40px;
+        }
+        .eh-tab:hover {
+          border-color: #F5A623;
+          background: #FFF9F0;
+          color: #2C2417;
+        }
+        .eh-tab--active {
+          background: #D4891A;
+          border-color: #D4891A;
+          color: #FFFDF8;
+        }
+        .eh-tab--active:hover {
+          background: #A66A10;
+          border-color: #A66A10;
+          color: #FFFDF8;
+        }
+        .eh-tab:focus-visible {
+          outline: 2px solid #F5A623;
+          outline-offset: 2px;
+        }
+        .eh-tabpanel {
+          outline: none;
+        }
+
+        /* ── EMPTY-STATE (launching soon) ──────────────────────── */
+        .eh-empty {
+          max-width: 760px;
+          margin: 8px auto 0;
+          padding: 36px 24px;
+          background: #FFF9F0;
+          border: 1px dashed #F5A623;
+          border-radius: 12px;
+          text-align: left;
+        }
+        .eh-empty-text {
+          font-size: 14px;
+          line-height: 1.7;
+          color: #5C4A32;
+          margin: 0;
           max-width: 620px;
         }
 
@@ -819,6 +1129,7 @@ export default function EvidenceHubPage() {
           .eh-claim-text { font-size: 17px; }
           .eh-science-text { font-size: 14.5px; line-height: 1.75; }
           .eh-btn--wideOnMobile { width: auto; }
+          .eh-tab { padding: 11px 22px; font-size: 14px; }
         }
 
         /* ── DESKTOP ────────────────────────────────────────────────
@@ -837,7 +1148,7 @@ export default function EvidenceHubPage() {
           .eh-strip-inner { justify-content: flex-start; font-size: 12px; }
 
           .eh-section { padding: 96px 40px; }
-          .eh-section-head { margin: 0 auto 48px; max-width: 1100px; }
+          .eh-section-head { margin: 0 auto 32px; max-width: 1100px; }
           .eh-section-lede { max-width: 640px; }
 
           .eh-cert { grid-template-columns: 72px 1fr 220px; gap: 32px; align-items: start; padding: 32px 0; }

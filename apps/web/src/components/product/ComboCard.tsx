@@ -53,6 +53,7 @@ export default function ComboCard({ combo }: Props) {
   const price = comboPriceAt(combo, sizeIdx);
   const mrp   = comboMrpAt(combo, sizeIdx);
   const save  = mrp - price;
+  const isComingSoon = Boolean(combo.comingSoon);
 
   // Cap the bundle by the smallest available stock across every component,
   // using live D1 stock keyed by product id (slug drift means slug-keyed
@@ -264,7 +265,11 @@ export default function ComboCard({ combo }: Props) {
           }}>
             {tierDots(combo.tier)}&nbsp;{combo.tier}
           </span>
-          {save > 0 && (
+          {isComingSoon ? (
+            <span style={{ background: '#FFF0D6', color: '#A66A10', fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', border: '1px solid #F5A623', letterSpacing: '0.06em', textTransform: 'uppercase' }}>
+              Launching Soon
+            </span>
+          ) : save > 0 && (
             <span style={{ background: '#FEF2F2', color: '#B91C1C', fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '999px', border: '1px solid #FECACA' }}>
               Save ₹{save}
             </span>
@@ -357,59 +362,90 @@ export default function ComboCard({ combo }: Props) {
         {/* Price + CTA */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '16px', flexWrap: 'wrap', marginTop: 'auto' }}>
           <div>
-            {mrp > price && (
-              <span style={{ fontSize: '12px', color: '#C4B39A', textDecoration: 'line-through', display: 'block' }}>₹{mrp}</span>
+            {isComingSoon ? (
+              <>
+                <span style={{ fontFamily: 'var(--font-bricolage), sans-serif', fontWeight: 700, fontSize: '18px', color: '#2C2417' }}>
+                  Coming soon
+                </span>
+                <span style={{ fontSize: '11px', color: '#8B7355', marginLeft: '5px', display: 'block' }}>
+                  {size.label}
+                </span>
+              </>
+            ) : (
+              <>
+                {mrp > price && (
+                  <span style={{ fontSize: '12px', color: '#C4B39A', textDecoration: 'line-through', display: 'block' }}>₹{mrp}</span>
+                )}
+                <span style={{ fontFamily: 'var(--font-bricolage), sans-serif', fontWeight: 700, fontSize: '24px', color: '#2C2417' }}>
+                  ₹{price}
+                </span>
+                <span style={{ fontSize: '11px', color: '#8B7355', marginLeft: '5px' }}>
+                  {size.label}
+                </span>
+              </>
             )}
-            <span style={{ fontFamily: 'var(--font-bricolage), sans-serif', fontWeight: 700, fontSize: '24px', color: '#2C2417' }}>
-              ₹{price}
-            </span>
-            <span style={{ fontSize: '11px', color: '#8B7355', marginLeft: '5px' }}>
-              {size.label}
-            </span>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px' }}>
+          {isComingSoon ? (
             <button
-              onClick={addBundleToCart}
-              disabled={adding || added || comboOutOfStock}
+              disabled
               style={{
                 padding: '10px 18px', borderRadius: '10px',
-                border: `1.5px solid ${comboOutOfStock ? '#C4B39A' : combo.accent}`,
-                background: added ? combo.accent : 'transparent',
-                color: added ? 'white' : (comboOutOfStock ? '#8B7355' : combo.accent),
+                border: `1.5px solid #C4B39A`,
+                background: '#F0E6D3',
+                color: '#5C4A32',
                 fontWeight: 700, fontSize: '13px',
-                cursor: comboOutOfStock ? 'not-allowed' : (adding ? 'wait' : 'pointer'),
-                opacity: comboOutOfStock ? 0.6 : 1,
+                cursor: 'not-allowed',
                 display: 'flex', alignItems: 'center', gap: '6px',
-                whiteSpace: 'nowrap', transition: 'all 0.2s',
+                whiteSpace: 'nowrap',
               }}
             >
-              {comboOutOfStock
-                ? <>Out of Stock</>
-                : added ? <><Check size={14}/> Added</> : adding ? '…' : <><ShoppingBag size={14}/> Add to Cart</>}
+              Notify Me
             </button>
-            <button
-              onClick={handleBuyNow}
-              disabled={adding || comboOutOfStock}
-              className="buy-btn"
-              style={{
-                padding: '10px 18px', borderRadius: '10px',
-                border: 'none',
-                background: comboOutOfStock ? '#C4B39A' : combo.accent,
-                color: 'white',
-                fontWeight: 700, fontSize: '13px',
-                cursor: comboOutOfStock ? 'not-allowed' : (adding ? 'wait' : 'pointer'),
-                opacity: comboOutOfStock ? 0.7 : 1,
-                display: 'flex', alignItems: 'center', gap: '6px',
-                whiteSpace: 'nowrap', transition: 'background 0.2s',
-              }}
-            >
-              {adding ? '…' : <>Buy Now <ArrowRight size={13}/></>}
-            </button>
-          </div>
+          ) : (
+            <div style={{ display: 'flex', gap: '8px' }}>
+              <button
+                onClick={addBundleToCart}
+                disabled={adding || added || comboOutOfStock}
+                style={{
+                  padding: '10px 18px', borderRadius: '10px',
+                  border: `1.5px solid ${comboOutOfStock ? '#C4B39A' : combo.accent}`,
+                  background: added ? combo.accent : 'transparent',
+                  color: added ? 'white' : (comboOutOfStock ? '#8B7355' : combo.accent),
+                  fontWeight: 700, fontSize: '13px',
+                  cursor: comboOutOfStock ? 'not-allowed' : (adding ? 'wait' : 'pointer'),
+                  opacity: comboOutOfStock ? 0.6 : 1,
+                  display: 'flex', alignItems: 'center', gap: '6px',
+                  whiteSpace: 'nowrap', transition: 'all 0.2s',
+                }}
+              >
+                {comboOutOfStock
+                  ? <>Out of Stock</>
+                  : added ? <><Check size={14}/> Added</> : adding ? '…' : <><ShoppingBag size={14}/> Add to Cart</>}
+              </button>
+              <button
+                onClick={handleBuyNow}
+                disabled={adding || comboOutOfStock}
+                className="buy-btn"
+                style={{
+                  padding: '10px 18px', borderRadius: '10px',
+                  border: 'none',
+                  background: comboOutOfStock ? '#C4B39A' : combo.accent,
+                  color: 'white',
+                  fontWeight: 700, fontSize: '13px',
+                  cursor: comboOutOfStock ? 'not-allowed' : (adding ? 'wait' : 'pointer'),
+                  opacity: comboOutOfStock ? 0.7 : 1,
+                  display: 'flex', alignItems: 'center', gap: '6px',
+                  whiteSpace: 'nowrap', transition: 'background 0.2s',
+                }}
+              >
+                {adding ? '…' : <>Buy Now <ArrowRight size={13}/></>}
+              </button>
+            </div>
+          )}
         </div>
 
-        {(comboOutOfStock || lowStock || limitMsg) && (
+        {!isComingSoon && (comboOutOfStock || lowStock || limitMsg) && (
           <div style={{
             fontSize: '11.5px', fontWeight: 600,
             color: comboOutOfStock || limitMsg ? '#B91C1C' : '#A66A10',
@@ -423,8 +459,8 @@ export default function ComboCard({ combo }: Props) {
           </div>
         )}
 
-        {/* COMBO10 note — hidden for the 5 Elements Collection (single low-priced SKU). */}
-        {combo.items.length > 1 && (
+        {/* COMBO10 note — hidden for the 5 Elements Collection (single low-priced SKU) and for launching-soon combos. */}
+        {!isComingSoon && combo.items.length > 1 && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
             <span style={{ fontSize: '10px', fontWeight: 600, color: '#4A8F4A', background: '#F0FAF0', border: '1px solid #BBE0BB', borderRadius: '4px', padding: '2px 7px' }}>COMBO10</span>
             <span style={{ fontSize: '10.5px', color: '#8B7355' }}>10% off auto-applied at checkout</span>

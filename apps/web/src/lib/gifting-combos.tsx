@@ -1,23 +1,30 @@
-import { Zap, Heart, Leaf, Star, Gift, Package, Building2 } from 'lucide-react';
+import { Leaf, Star, Gift, Sparkles, Heart, Coffee } from 'lucide-react';
 import { STATIC_PRODUCTS } from './content';
 
 const bySlug = (slug: string) => STATIC_PRODUCTS.find((p) => p.slug === slug)!;
 
-const WF    = bySlug('organic-wild-forest-honey');
-const DAMM  = bySlug('rare-dammer-bee-honey');
-const ARTIS = bySlug('artisanal-heritage-forest-honey');
-const DEW   = bySlug('canopy-dew-forest-honey');
-const BLOOD = bySlug('bloodseed-forest-honey');
+// Raw honey SKUs used by the 5-Elements collection (hero slide 2 link).
 const FIVE  = bySlug('5-elements-collection');
+
+// Botanical tea SKUs (100g pouches).
+const HIB   = bySlug('hibiscus-flower-tea');
+const CHA   = bySlug('chamomile-flower-tea');
+const BPF   = bySlug('blue-pea-flower-tea');
+
+// Super-snack Edamame SKUs (100g pouches). Marked comingSoon on the product
+// level; the Edamame Triple combo inherits that state.
+const EDM_CH = bySlug('edamame-cheese');
+const EDM_SP = bySlug('edamame-salt-pepper');
+const EDM_MM = bySlug('edamame-masala-magic');
 
 // Per-variant price/mrp resolved against the D1-seeded variant priceAdjust
 // (variant[0] = 250g, variant[1] = 500g). variantIdx === -1 → no variant.
-export function priceForVariant(p: typeof WF, variantIdx: number): number {
+export function priceForVariant(p: typeof FIVE, variantIdx: number): number {
   if (variantIdx < 0) return p.price;
   const v = p.variants?.[variantIdx];
   return v ? p.price + v.priceAdjust : p.price;
 }
-export function mrpForVariant(p: typeof WF, variantIdx: number): number {
+export function mrpForVariant(p: typeof FIVE, variantIdx: number): number {
   if (variantIdx < 0) return p.compareAtPrice ?? p.price;
   const v = p.variants?.[variantIdx] as any;
   if (!v) return p.compareAtPrice ?? priceForVariant(p, variantIdx);
@@ -27,7 +34,7 @@ export function mrpForVariant(p: typeof WF, variantIdx: number): number {
 }
 
 export interface ComboItem {
-  product: typeof WF;
+  product: typeof FIVE;
   label: string;
   origin: string;
   flavor: string;
@@ -60,6 +67,8 @@ export interface Combo {
   // single product's fallback image). `objectPosition` shifts the focal point
   // for images where the jars sit in the lower half.
   coverImages?: { url: string; alt: string; objectPosition?: string }[];
+  // Launching-soon combos render with an overlay + disabled add-to-cart.
+  comingSoon?: boolean;
 }
 
 // Sum item prices/MRPs at the chosen size — reflects live D1 pricing per variant.
@@ -78,20 +87,17 @@ export function defaultComboMrp(c: Combo): number {
   return comboMrpAt(c, c.defaultSizeIdx);
 }
 
-// All raw-honey combos support 250g + 500g swaps (every jar SKU has both).
-function multiSize(itemsCount: number, defaultKey: ComboSizeKey = '250g'): {
-  sizes: ComboSize[];
-  defaultSizeIdx: number;
-} {
-  const sizes: ComboSize[] = [
-    { key: '250g', variantIdx: 0, label: `${itemsCount} × 250g`, perItemLabel: '250g' },
-    { key: '500g', variantIdx: 1, label: `${itemsCount} × 500g`, perItemLabel: '500g' },
-  ];
-  return { sizes, defaultSizeIdx: sizes.findIndex((s) => s.key === defaultKey) };
-}
+// Fixed-size single-SKU-per-slot combos (1 unit of each item). Used for the
+// botanical tea + edamame triples where every slot is a different 100g pouch.
+const singleSize = (label: string): { sizes: ComboSize[]; defaultSizeIdx: number } => ({
+  sizes: [{ key: '5x70g' /* reuse key — not shown to user */, variantIdx: -1, label, perItemLabel: label }],
+  defaultSizeIdx: 0,
+});
 
 export const COMBOS: Combo[] = [
-  // ── 5 Pack ──────────────────────────────────────────────────────────────────
+  // ── 5 Pack — kept because the hero slide 2 CTA links to /gifting/fivepack-elements.
+  //           Not surfaced on the /combos landing (that page curates the two new
+  //           trios); still visible via the shop gift-boxes category + hero. ──
   {
     id: 'fivepack-elements',
     tier: '5 Pack',
@@ -119,146 +125,51 @@ export const COMBOS: Combo[] = [
     ],
   },
 
-  // ── Duos ────────────────────────────────────────────────────────────────────
+  // ── Botanical Tea Triple — Hibiscus + Chamomile + Blue Pea (100g each) ──
   {
-    id: 'duo-bloodseed-artisanal',
-    tier: 'Duo',
-    name: 'Bloodseed & Artisanal Heritage',
-    tagline: 'Iron-rich blood tonic meets wild-crafted tribal heritage — pick your size.',
-    giftNote: 'A bold wellness gift for the active recipient.',
-    accent: '#B91C1C',
-    accentDark: '#991B1B',
-    ...multiSize(2, '250g'),
+    id: 'trio-botanical-teas',
+    tier: 'Trio',
+    name: 'The Botanical Flower Tea Trio',
+    tagline: 'Hibiscus. Chamomile. Blue Pea. Three single-ingredient botanical brews — one calming collection.',
+    giftNote: 'A thoughtful gift for the mindful tea drinker.',
+    accent: '#C4573A',
+    accentDark: '#8E3A24',
+    ...singleSize('3 × 100g'),
     items: [
-      { product: BLOOD, label: 'Bloodseed Forest',   origin: 'Abujhmarh, Chhattisgarh', flavor: 'Smoky · Spiced' },
-      { product: ARTIS, label: 'Artisanal Heritage', origin: 'Kandhamal, Odisha',       flavor: 'Earthy · Caramel' },
+      { product: HIB, label: 'Hibiscus Flower Tea',   origin: '100% Roselle Hibiscus',   flavor: 'Tart · Ruby Red' },
+      { product: CHA, label: 'Chamomile Flower Tea',  origin: '100% Whole Chamomile',    flavor: 'Floral · Calming' },
+      { product: BPF, label: 'Blue Pea Flower Tea',   origin: '100% Butterfly Pea',      flavor: 'Earthy · Indigo' },
     ],
     benefits: [
-      { icon: <Zap size={13}/>,   text: 'High bio-available iron & anthocyanins' },
-      { icon: <Heart size={13}/>, text: 'Natural blood tonic & anti-inflammatory' },
-      { icon: <Leaf size={13}/>,  text: 'Ethically harvested from tribal reserves' },
-    ],
-  },
-  {
-    id: 'duo-wild-artisanal',
-    tier: 'Duo',
-    name: 'Organic Wild Forest & Artisanal Heritage',
-    tagline: 'Certified organic meets wild-crafted biodiversity — choose 250g or 500g jars.',
-    giftNote: 'Ideal for health-conscious professionals.',
-    accent: '#065F46',
-    accentDark: '#064E3B',
-    ...multiSize(2, '250g'),
-    items: [
-      { product: WF,    label: 'Organic Wild Forest', origin: 'Central India',     flavor: 'Woody · Floral' },
-      { product: ARTIS, label: 'Artisanal Heritage',  origin: 'Kandhamal, Odisha', flavor: 'Earthy · Caramel' },
-    ],
-    benefits: [
-      { icon: <Leaf size={13}/>,  text: 'NPOP APEDA Organic certified' },
-      { icon: <Heart size={13}/>, text: 'Gut-friendly prebiotics & enzymes' },
-      { icon: <Star size={13}/>,  text: 'Everyday wellness, gifted beautifully' },
-    ],
-  },
-  {
-    id: 'duo-bloodseed-wild',
-    tier: 'Duo',
-    name: 'Bloodseed Forest & Organic Wild Forest',
-    tagline: 'Two powerhouse honeys — iron-rich Bloodseed and certified Organic Wild.',
-    giftNote: 'A wellness gift for the active, health-driven recipient.',
-    accent: '#7A4D0B',
-    accentDark: '#5C3800',
-    ...multiSize(2, '250g'),
-    items: [
-      { product: BLOOD, label: 'Bloodseed Forest',    origin: 'Abujhmarh, Chhattisgarh', flavor: 'Smoky · Iron-rich' },
-      { product: WF,    label: 'Organic Wild Forest', origin: 'Central India',           flavor: 'Woody · Floral' },
-    ],
-    benefits: [
-      { icon: <Zap size={13}/>,   text: 'High iron & NPOP Organic certified' },
-      { icon: <Heart size={13}/>, text: 'Natural tonic & everyday wellness' },
-      { icon: <Leaf size={13}/>,  text: 'Certified organic forest ecosystems' },
-    ],
-  },
-  {
-    id: 'duo-dammer-dew',
-    tier: 'Duo',
-    name: 'Rare Dammer Bee & Canopy Dew Forest',
-    tagline: 'India\'s rarest medicinal stingless bee honey paired with mineral-rich Canopy Dew.',
-    giftNote: 'A prestigious pair for the most discerning recipient.',
-    accent: '#7C3AED',
-    accentDark: '#5B21B6',
-    ...multiSize(2, '250g'),
-    items: [
-      { product: DAMM, label: 'Rare Dammer Bee',    origin: 'Nagaland',           flavor: 'Tangy · Medicinal' },
-      { product: DEW,  label: 'Canopy Dew Forest',  origin: 'Saranda, Jharkhand', flavor: 'Dark · Mineral' },
-    ],
-    benefits: [
-      { icon: <Zap size={13}/>,   text: 'Highest antioxidant & mineral density' },
-      { icon: <Heart size={13}/>, text: 'Propolis-rich immunity & gut support' },
-      { icon: <Leaf size={13}/>,  text: 'Sustainably harvested from tribal reserves' },
+      { icon: <Sparkles size={13}/>, text: 'No added colors, no preservatives, caffeine-free' },
+      { icon: <Coffee size={13}/>,   text: 'Hot brew or iced — one tin, dozens of rituals' },
+      { icon: <Gift size={13}/>,     text: 'COMBO10 for an extra 10% off at checkout' },
     ],
   },
 
-  // ── Trios ───────────────────────────────────────────────────────────────────
+  // ── Edamame Triple — Cheese + Salt & Pepper + Masala Magic (100g each) ──
+  //    Flagged `comingSoon` because the component Edamame SKUs are themselves
+  //    launching soon (stock: 0 on each). The combo card renders with a
+  //    "Launching Soon" overlay and the add-to-cart button is disabled.
   {
-    id: 'trio-wellness',
+    id: 'trio-edamame',
     tier: 'Trio',
-    name: 'The Wellness Trio',
-    tagline: 'Organic Wild, Bloodseed & Artisanal Heritage — a complete daily wellness ritual.',
-    giftNote: 'The most thoughtful wellness gift you can give.',
-    accent: '#166534',
-    accentDark: '#14532D',
-    ...multiSize(3, '250g'),
+    name: 'The Edamame Super-Snack Trio',
+    tagline: 'Cheese. Salt & Pepper. Masala Magic. Three high-protein Edamame flavours — one 5 PM ritual.',
+    giftNote: 'For the hungry desk warrior.',
+    accent: '#7C9A6E',
+    accentDark: '#4F6B44',
+    ...singleSize('3 × 100g'),
+    comingSoon: true,
     items: [
-      { product: WF,    label: 'Organic Wild Forest', origin: 'Central India',     flavor: 'Woody · Floral' },
-      { product: BLOOD, label: 'Bloodseed Forest',    origin: 'Chhattisgarh',      flavor: 'Smoky · Spiced' },
-      { product: ARTIS, label: 'Artisanal Heritage',  origin: 'Kandhamal, Odisha', flavor: 'Earthy · Caramel' },
+      { product: EDM_CH, label: 'Edamame — Cheese',         origin: 'Roasted Edamame',  flavor: 'Mellow · Cheesy' },
+      { product: EDM_SP, label: 'Edamame — Salt & Pepper',  origin: 'Roasted Edamame',  flavor: 'Clean · Peppery' },
+      { product: EDM_MM, label: 'Edamame — Masala Magic',   origin: 'Roasted Edamame',  flavor: 'Bold · Desi' },
     ],
     benefits: [
-      { icon: <Leaf size={13}/>,      text: 'Certified organic with NABL tested purity' },
-      { icon: <Heart size={13}/>,     text: 'Gut, immunity & energy — all three covered' },
-      { icon: <Building2 size={13}/>, text: 'Bulk pricing available for corporates' },
-    ],
-  },
-  {
-    id: 'trio-terroir',
-    tier: 'Trio',
-    name: 'The Terroir Trio',
-    tagline: 'Bloodseed, Artisanal & Canopy Dew — three distinct forest ecosystems.',
-    giftNote: 'For those who appreciate provenance and origin.',
-    accent: '#1E3A5F',
-    accentDark: '#162C47',
-    ...multiSize(3, '250g'),
-    items: [
-      { product: BLOOD, label: 'Bloodseed Forest',   origin: 'Chhattisgarh',        flavor: 'Smoky · Iron-rich' },
-      { product: ARTIS, label: 'Artisanal Heritage', origin: 'Kandhamal, Odisha',   flavor: 'Earthy · Caramel' },
-      { product: DEW,   label: 'Canopy Dew Forest',  origin: 'Saranda, Jharkhand',  flavor: 'Dark · Mineral' },
-    ],
-    benefits: [
-      { icon: <Star size={13}/>,  text: '3 forest terroirs · 3 tribal communities' },
-      { icon: <Zap size={13}/>,   text: 'Iron, antioxidants & rare minerals' },
-      { icon: <Gift size={13}/>,  text: 'Curated for corporate & festive gifting' },
-    ],
-  },
-
-  // ── Quartet ─────────────────────────────────────────────────────────────────
-  {
-    id: 'quartet-main',
-    tier: 'Quartet',
-    name: 'The Forest Quartet',
-    tagline: 'Four of India\'s finest wild forest honeys — a truly comprehensive collection.',
-    giftNote: 'The complete forest honey journey for the discerning recipient.',
-    accent: '#6D28D9',
-    accentDark: '#5B21B6',
-    ...multiSize(4, '250g'),
-    items: [
-      { product: DEW,   label: 'Canopy Dew Forest',   origin: 'Saranda, Jharkhand',        flavor: 'Dark · Mineral' },
-      { product: WF,    label: 'Organic Wild Forest', origin: 'Central India',             flavor: 'Woody · Floral' },
-      { product: BLOOD, label: 'Bloodseed Forest',    origin: 'Abujhmarh, Chhattisgarh',   flavor: 'Smoky · Iron-rich' },
-      { product: ARTIS, label: 'Artisanal Heritage',  origin: 'Kandhamal, Odisha',         flavor: 'Earthy · Caramel' },
-    ],
-    benefits: [
-      { icon: <Star size={13}/>,     text: '4 distinct forest terroirs in one gift' },
-      { icon: <Zap size={13}/>,      text: 'Full spectrum antioxidants, minerals & iron' },
-      { icon: <Package size={13}/>,  text: 'Premium gift box — NABL tested, NPOP certified' },
+      { icon: <Heart size={13}/>,    text: 'High protein, fibre-rich, no palm oil' },
+      { icon: <Sparkles size={13}/>, text: 'Thoughtfully roasted (not fried) for real crunch' },
+      { icon: <Gift size={13}/>,     text: 'Launching soon — notify me via newsletter' },
     ],
   },
 ];
